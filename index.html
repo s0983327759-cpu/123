@@ -25,7 +25,27 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
 @media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;top:0;bottom:0;left:0;width:min(290px,84vw);transform:translateX(-101%);transition:transform .22s}.app.sidebar-open .sidebar{transform:translateX(0)}.app.sidebar-open .overlay{display:block;position:fixed;inset:0;background:#0008;z-index:9;border:0;border-radius:0;width:100%;height:100%}.menu-button{display:grid}header{height:65px;padding:0 13px;gap:8px}.head-actions{gap:7px}.status{font-size:11px}.heading{max-width:38vw}.model{font-size:11px}.welcome{padding:22px 21px 30px}.welcome h1{font-size:32px}.welcome p{font-size:14px}.feed{padding:25px 17px;gap:23px}.composer-area{padding:8px 12px max(12px,env(safe-area-inset-bottom))}.composer-hint{font-size:11px}.prompts{gap:9px}.prompt{padding:13px;min-height:77px}.prompt small{font-size:11px}.message{gap:9px}.message-text{font-size:14px}.emblem{margin-bottom:20px}}
 @media(max-width:380px){.status-text{display:none}.heading{max-width:44vw}.prompts{grid-template-columns:1fr}.welcome{padding-top:15px}.welcome h1{font-size:27px}.prompt{min-height:58px}.prompt small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* VRM assistant workspace */
+.workspace{flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,30vw,390px)}
+.conversation{min-height:0;min-width:0;display:flex;flex-direction:column}
+.avatar-panel{min-width:0;min-height:0;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line);background:#10131ad9;padding:19px 18px;overflow:auto}
+.avatar-heading{display:flex;align-items:center;gap:10px;justify-content:space-between}.avatar-heading h2{margin:0;font-size:15px;letter-spacing:.015em}.avatar-heading p{margin:5px 0 0;font-size:12px;color:var(--muted)}.avatar-heading .icon-button{width:34px;height:34px;font-size:17px}
+.avatar-stage{position:relative;overflow:hidden;isolation:isolate;min-height:240px;flex:1;border:1px solid #303952;border-radius:17px;background:radial-gradient(ellipse at 50% 46%,#293653 0,#151b29 41%,#10141d 77%)}
+.avatar-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.8%,#8fa3ff0c 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#8fa3ff0c 50%,transparent 50.2%);background-size:56px 56px;mask-image:radial-gradient(ellipse,#000,transparent 85%);z-index:-1}
+#avatarCanvasHost{position:absolute;inset:0;width:100%;height:100%}#avatarCanvasHost canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.avatar-stage.dragging{outline:2px solid var(--accent);outline-offset:-2px}.avatar-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;gap:14px}.avatar-empty .ghost{border:1px solid #465779;border-radius:24px;width:64px;height:64px;display:grid;place-items:center;background:#1d2740;color:#a9b8ff;font-size:33px}.avatar-empty b{font-size:15px}.avatar-empty p{margin:0;max-width:220px;color:var(--muted);font-size:12px;line-height:1.6}
+.avatar-live{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;border:1px solid #687ca34a;background:#0c101bd9;border-radius:20px;padding:7px 9px;font-size:11px;color:#dce5ff;z-index:2;pointer-events:none}.avatar-live i{width:7px;height:7px;display:inline-block;border-radius:50%;background:#76839a}.avatar-live[data-mode="talking"] i{background:var(--green);box-shadow:0 0 9px #58dfa399;animation:pulse .7s infinite}.avatar-live[data-mode="ready"] i{background:#a2b3ff}.avatar-live[data-mode="loading"] i{background:#e9b85a;animation:pulse 1s infinite}
+.avatar-controls{display:flex;flex-direction:column;gap:12px}.avatar-file-row{display:flex;align-items:center;gap:8px}.avatar-file-row .primary{flex:1}.avatar-file-row button{font-size:13px}.avatar-filename{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avatar-label{font-size:12px;font-weight:650;color:#c0c8d9;display:flex;align-items:center;justify-content:space-between;gap:7px}.avatar-label input{accent-color:#a1b0ff;width:16px;height:16px}
+.voice-select{width:100%;padding:10px 9px;border-radius:9px;font-size:12px;border:1px solid #38435b;background:#151a27;color:var(--text)}.voice-buttons{display:flex;gap:8px}.voice-buttons button{font-size:12px;flex:1;white-space:nowrap}.avatar-note{font-size:11px;color:var(--muted);line-height:1.6;min-height:15px;overflow-wrap:anywhere}.avatar-note.error{color:var(--red)}.avatar-note.ok{color:var(--green)}.avatar-panel.collapsed .avatar-stage,.avatar-panel.collapsed .avatar-controls{display:none}.avatar-panel.collapsed{overflow:hidden}.workspace.avatar-collapsed{grid-template-columns:minmax(0,1fr) 160px}.avatar-panel.collapsed .avatar-heading p{display:none}
+@media(max-width:1180px) and (min-width:761px){.app{grid-template-columns:215px minmax(0,1fr)}.sidebar{padding-left:12px;padding-right:12px}.workspace{grid-template-columns:minmax(0,1fr) 285px}.feed{padding-left:20px;padding-right:20px}.composer-area{padding-left:15px;padding-right:15px}.welcome{padding-left:20px;padding-right:20px}.prompts{grid-template-columns:1fr}.avatar-panel{padding:14px 12px}}
+@media(max-width:920px) and (min-width:761px){.app{grid-template-columns:180px minmax(0,1fr)}.workspace{grid-template-columns:minmax(0,1fr) 248px}.brand strong{font-size:14px}.brand-mark{width:35px;height:35px}.composer-hint{font-size:10px}.avatar-panel{padding:12px 9px}.welcome h1{font-size:27px}.welcome p{font-size:13px}}
+@media(max-width:760px){.workspace,.workspace.avatar-collapsed{display:flex;flex-direction:column}.conversation{flex:1;overflow:hidden}.avatar-panel{order:-1;flex:none;border-left:0;border-bottom:1px solid var(--line);padding:9px 12px;gap:8px;overflow:visible}.avatar-heading p{display:none}.avatar-heading h2{font-size:13px}.avatar-heading .icon-button{height:28px;width:30px}.avatar-stage{height:clamp(142px,22dvh,220px);min-height:0;flex:none;border-radius:12px}.avatar-empty{flex-direction:row;gap:11px}.avatar-empty p{font-size:11px;max-width:150px}.avatar-empty .ghost{height:45px;width:45px;border-radius:13px;font-size:25px}.avatar-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 9px;align-items:center}.avatar-file-row{grid-column:1 / -1}.avatar-file-row button{padding:7px 10px;font-size:12px}.avatar-filename{display:none}.avatar-label{font-size:11px}.voice-select{padding:7px}.voice-buttons{grid-column:1/-1}.voice-buttons button{padding:6px}.avatar-note{grid-column:1/-1;min-height:0;max-height:2.8em;overflow:auto}.avatar-panel.collapsed{padding:8px 12px}.avatar-live{top:8px;left:8px}.avatar-panel.collapsed .avatar-heading{margin:0}}
+@media(max-width:760px) and (max-height:680px){.avatar-stage{height:125px}.avatar-note{max-height:1.5em}.voice-buttons button{padding:5px}.avatar-heading .icon-button{height:25px}}
+
 </style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js"}}
+</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -42,6 +62,7 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
       <div class="header-left"><button class="icon-button menu-button" id="menu" aria-label="開啟對話記錄" aria-expanded="false">☰</button><div style="min-width:0"><div class="heading" id="chatTitle">新對話</div><div class="model" id="modelLabel">Gemini 3.1 Flash-Lite</div></div></div>
       <div class="head-actions"><div id="status" class="status" data-state="offline" role="status"><span class="lamp" aria-hidden="true"></span><span class="status-text" id="statusText">未連線</span></div><button class="icon-button" id="settings" aria-label="API 設定" title="API 設定">⚙</button></div>
     </header>
+    <div class="workspace" id="workspace"><section class="conversation" aria-label="聊天區">
     <div class="viewport" id="viewport">
       <div class="welcome" id="welcome"><div class="emblem" aria-hidden="true">✦</div><h1>今天想聊點什麼？</h1><p>從一個問題、一個想法，或日常的閒聊開始。</p>
         <div class="prompts">
@@ -59,6 +80,25 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
         <div class="composer-bottom"><span class="composer-hint">Enter 送出 · Shift + Enter 換行</span><button class="primary send" type="submit" id="send">送出 ↑</button><button type="button" id="stop" hidden>停止</button></div>
       </form><p class="footnote">AI 可能會犯錯。訊息會送至 Google Gemini API，請避免提供敏感資訊。</p>
     </div></div>
+    </section>
+<aside class="avatar-panel" id="avatarPanel" aria-label="VRM AI 助理">
+  <div class="avatar-heading"><div><h2>VRM 助理</h2><p>匯入你的虛擬角色</p></div><button class="icon-button" id="collapseAvatar" type="button" aria-label="收合 VRM 面板" aria-expanded="true" title="收合 VRM 面板">−</button></div>
+  <div class="avatar-stage" id="avatarStage">
+    <div id="avatarCanvasHost"></div>
+    <div class="avatar-live" id="avatarLive" data-mode="offline" role="status"><i aria-hidden="true"></i><span id="avatarLiveText">未載入角色</span></div>
+    <div class="avatar-empty" id="avatarEmpty"><span class="ghost" aria-hidden="true">✧</span><div><b>讓 AI 擁有自己的角色</b><p>選擇或拖放 VRM 0.x / 1.0 檔案，以半身視角呈現。</p></div></div>
+  </div>
+  <div class="avatar-controls">
+    <div class="avatar-file-row"><input type="file" id="vrmFile" accept=".vrm,application/octet-stream" hidden><button class="primary" id="chooseVrm" type="button">匯入 VRM</button><button id="removeVrm" type="button" disabled>移除</button></div>
+    <div class="avatar-filename" id="avatarFilename">尚未選擇角色</div>
+    <label class="avatar-label" for="autoSpeak">自動朗讀 AI 回覆 <input id="autoSpeak" type="checkbox" checked></label>
+    <select id="avatarVoice" class="voice-select" aria-label="語音聲線"><option value="">自動選擇語音</option></select>
+    <div class="voice-buttons"><button type="button" id="voiceDemo">試聽語音</button><button type="button" id="replayVoice" disabled>重播回覆</button><button type="button" id="stopVoice" disabled>停止</button></div>
+    <div class="avatar-note" id="avatarNote" role="status">角色在本機載入，不會上傳到 GitHub。首次匯入需要網路載入 3D 函式庫。</div>
+  </div>
+</aside>
+
+    </div>
   </main>
 </div>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
@@ -96,7 +136,7 @@ function renderHistory(){
     button.className=chat.id===activeId?'active':'';button.title=chat.title;
     const icon=document.createElement('span');icon.className='history-icon';icon.textContent='◇';
     const title=document.createElement('span');title.textContent=chat.title;button.append(icon,title);
-    button.onclick=()=>{if(busy)return;activeId=chat.id;setNotice('');render();sidebar(false)};
+    button.onclick=()=>{if(busy)return;activeId=chat.id;window.dispatchEvent(new CustomEvent('nightchat:switch',{detail:{text:chat.messages.filter(m=>m.role==='model').at(-1)?.text||''}}));setNotice('');render();sidebar(false)};
     $('history').append(button);
   }
   $('newChat').disabled=busy;$('deleteChat').disabled=busy;
@@ -126,10 +166,10 @@ function render(){
 function newChat(){
   if(busy)return;
   const id=crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random();
-  chats.unshift({id,title:'新對話',messages:[]});activeId=id;setNotice('');$('messageInput').value='';render();sidebar(false);$('messageInput').focus();
+  chats.unshift({id,title:'新對話',messages:[]});activeId=id;window.dispatchEvent(new CustomEvent('nightchat:switch'));setNotice('');$('messageInput').value='';render();sidebar(false);$('messageInput').focus();
 }
 $('newChat').onclick=newChat;
-$('deleteChat').onclick=()=>{if(busy||!confirm('確定刪除目前對話？'))return;chats=chats.filter(c=>c.id!==activeId);if(!chats.length){newChat();return}activeId=chats[0].id;setNotice('');render();sidebar(false)};
+$('deleteChat').onclick=()=>{if(busy||!confirm('確定刪除目前對話？'))return;chats=chats.filter(c=>c.id!==activeId);if(!chats.length){newChat();return}activeId=chats[0].id;window.dispatchEvent(new CustomEvent('nightchat:switch',{detail:{text:active().messages.filter(m=>m.role==='model').at(-1)?.text||''}}));setNotice('');render();sidebar(false)};
 $('menu').onclick=()=>sidebar(!$('app').classList.contains('sidebar-open'));$('overlay').onclick=()=>sidebar(false);
 document.querySelectorAll('[data-prompt]').forEach(btn=>btn.onclick=()=>{$('messageInput').value=btn.dataset.prompt;$('messageInput').focus();resizeInput()});
 function resizeInput(){const input=$('messageInput');input.style.height='auto';input.style.height=Math.min(input.scrollHeight,180)+'px'}
@@ -193,11 +233,11 @@ $('composer').addEventListener('submit',async e=>{
   e.preventDefault();if(busy||testing)return;
   const text=$('messageInput').value.trim();if(!text)return;
   if(connection.state!=='connected'||!connection.key){setNotice('請先點選右上角齒輪，輸入 API Key 並通過連線測試。');openSettings();return}
-  const chat=active(),previousTitle=chat.title;chat.messages.push({role:'user',text});
+  window.dispatchEvent(new CustomEvent('nightchat:send'));const chat=active(),previousTitle=chat.title;chat.messages.push({role:'user',text});
   if(chat.messages.length===1){chat.title=text.replace(/\s+/g,' ').slice(0,27);}
   $('messageInput').value='';resizeInput();setNotice('');busy=true;controller=new AbortController();render();
   const timeout=setTimeout(()=>controller?.abort(),120000);
-  try{const reply=await generate(connection.key,connection.model,chat.messages,controller.signal);chat.messages.push({role:'model',text:reply});status('connected')}
+  try{const reply=await generate(connection.key,connection.model,chat.messages,controller.signal);chat.messages.push({role:'model',text:reply});status('connected');window.dispatchEvent(new CustomEvent('nightchat:reply',{detail:{text:reply}}))}
   catch(error){
     chat.messages.pop();chat.title=previousTitle;$('messageInput').value=text;resizeInput();setNotice(friendlyError(error));
     if(error.status===400||error.status===401||error.status===403||error.status===404||error.status>=500||(!error.status&&!error.noText&&error.name!=='AbortError'))status('error');
@@ -207,5 +247,230 @@ $('composer').addEventListener('submit',async e=>{
 $('stop').onclick=()=>controller?.abort();
 status('offline');render();
 </script>
+<script type="module">
+const el=id=>document.getElementById(id);
+const stage=el('avatarStage'), host=el('avatarCanvasHost');
+let lib, renderer, scene, camera, observer, vrm=null, bones={}, frameInfo, loading=false, loadId=0;
+let lastReply='', speaking=false, voiceActive=false, speechVersion=0, utterance=null, speechTimer=0, boundaryAt=0, mouthShape='aa', gestureSeed=0, lastTime=0, blinkAt=0, mouthOpen=0;
+const speechAvailable=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance!=='undefined';
+const selectedVoice=()=>speechAvailable?window.speechSynthesis.getVoices().find(v=>v.voiceURI===el('avatarVoice').value):undefined;
+function note(text,type=''){el('avatarNote').textContent=text;el('avatarNote').className='avatar-note '+type}
+function stageState(){
+ const mode=loading?'loading':!vrm?'offline':speaking?'talking':'ready';
+ el('avatarLive').dataset.mode=mode;
+ el('avatarLiveText').textContent={loading:'載入角色中',offline:'未載入角色',talking:'正在說話',ready:'待機中'}[mode];
+}
+function setVoiceButtons(){el('stopVoice').disabled=!voiceActive;el('replayVoice').disabled=!lastReply||!speechAvailable;el('voiceDemo').disabled=!speechAvailable;}
+function populateVoices(){
+ if(!speechAvailable)return;
+ const old=el('avatarVoice').value,voices=window.speechSynthesis.getVoices();
+ el('avatarVoice').replaceChildren(new Option('自動選擇語音',''));
+ for(const v of voices){el('avatarVoice').add(new Option(v.name+' · '+v.lang,v.voiceURI))}
+ if(voices.some(v=>v.voiceURI===old))el('avatarVoice').value=old;
+}
+if(speechAvailable){populateVoices();window.speechSynthesis.addEventListener?.('voiceschanged',populateVoices)}
+else note('此瀏覽器不支援語音朗讀；仍可以載入角色及使用文字聊天。','error');
+setVoiceButtons();stageState();
+function cancelSpeech(){
+ speechVersion++;clearTimeout(speechTimer);speechTimer=0;voiceActive=false;speaking=false;utterance=null;
+ if(speechAvailable)window.speechSynthesis.cancel();
+ stageState();setVoiceButtons();
+}
+function cleanText(text){
+ return text.replace(/```[\s\S]*?```/g,'。程式碼請參考文字回覆。').replace(/!\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/https?:\/\/[^\s]+/g,'網址').replace(/^[#>\-]+\s*/gm,'').replace(/[*_`~]/g,'').replace(/\s+/g,' ').trim();
+}
+function chunksFor(text){
+ const chars=Array.from(cleanText(text)),parts=[];let buffer='';
+ for(const ch of chars){buffer+=ch;if((buffer.length>=65&&/[。！？；.!?;，,]/.test(ch))||buffer.length>=175){parts.push(buffer.trim());buffer=''}}
+ if(buffer.trim())parts.push(buffer.trim());return parts;
+}
+function speechLang(text){
+ if(/[\u3040-\u30ff]/.test(text))return 'ja-JP';
+ if(/[\uac00-\ud7af]/.test(text))return 'ko-KR';
+ return /[\u3400-\u9fff]/.test(text)?'zh-TW':'en-US';
+}
+function speechVoice(text){
+ const explicit=selectedVoice();if(explicit)return explicit;
+ const lang=speechLang(text),voices=window.speechSynthesis.getVoices();
+ return voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase()&&v.localService)||voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.startsWith(lang.slice(0,2))&&v.localService)||voices.find(v=>v.lang.startsWith(lang.slice(0,2)));
+}
+function startSpeech(text,manual=false){
+ if(!speechAvailable){note('目前瀏覽器不支援語音朗讀。','error');return;}
+ const parts=chunksFor(text);if(!parts.length)return;
+ cancelSpeech();const version=speechVersion;voiceActive=true;setVoiceButtons();gestureSeed=Math.random()*Math.PI*2;
+ const voice=speechVoice(text),lang=voice?.lang||speechLang(text);
+ let partIndex=0;
+ function next(){
+  if(version!==speechVersion)return;
+  if(partIndex>=parts.length){voiceActive=false;speaking=false;utterance=null;stageState();setVoiceButtons();note(vrm?'朗讀完成。':'語音播放完成。','ok');return}
+  const part=parts[partIndex++],u=new SpeechSynthesisUtterance(part);utterance=u;
+  if(voice)u.voice=voice;u.lang=lang;u.rate=1;u.pitch=1;u.volume=1;
+  let started=false;
+  u.onstart=()=>{if(version!==speechVersion)return;started=true;clearTimeout(speechTimer);speechTimer=setTimeout(()=>{if(version===speechVersion){cancelSpeech();note('朗讀逾時，請按「重播回覆」再試。','error')}},120000);speaking=true;boundaryAt=performance.now();stageState();note('正在朗讀回覆…','ok');};
+  u.onboundary=event=>{if(version!==speechVersion||!started)return;boundaryAt=performance.now();const sample=part.slice(event.charIndex,event.charIndex+Math.max(1,event.charLength||3)).toLowerCase();mouthShape=/[o]/.test(sample)?'oh':/[u]/.test(sample)?'ou':/[i]/.test(sample)?'ih':/[e]/.test(sample)?'ee':'aa';};
+  u.onend=()=>{if(version!==speechVersion)return;clearTimeout(speechTimer);speaking=false;mouthShape='aa';stageState();setTimeout(next,70);};
+  u.onerror=event=>{if(version!==speechVersion)return;cancelSpeech();note('無法自動朗讀。請按「重播回覆」或「試聽語音」，並確認裝置有可用的語音。','error')};
+  speechTimer=setTimeout(()=>{if(version!==speechVersion||started)return;cancelSpeech();note('語音尚未啟動，請手動按「重播回覆」。','error')},9000);
+  try{window.speechSynthesis.resume();window.speechSynthesis.speak(u)}catch{cancelSpeech();note('語音播放未能啟動。','error');}
+ }
+ next();
+}
+el('voiceDemo').onclick=()=>startSpeech('你好，我是你的 AI 助理。很高興能和你聊天。',true);
+el('replayVoice').onclick=()=>{if(lastReply)startSpeech(lastReply,true)};
+el('stopVoice').onclick=()=>{cancelSpeech();note('已停止朗讀。')};
+el('autoSpeak').onchange=()=>{if(!el('autoSpeak').checked){cancelSpeech();note('已關閉自動朗讀。')}else{note('已開啟自動朗讀。')}};
+window.addEventListener('nightchat:reply',event=>{
+ lastReply=String(event.detail?.text||'');setVoiceButtons();
+ if(vrm&&el('autoSpeak').checked&&lastReply)startSpeech(lastReply);
+});
+window.addEventListener('nightchat:send',()=>cancelSpeech());
+window.addEventListener('nightchat:switch',event=>{cancelSpeech();lastReply=String(event.detail?.text||'');setVoiceButtons()});
+window.addEventListener('pagehide',()=>cancelSpeech());
+el('collapseAvatar').onclick=()=>{
+ const collapsed=el('avatarPanel').classList.toggle('collapsed');
+ el('workspace').classList.toggle('avatar-collapsed',collapsed);
+ el('collapseAvatar').textContent=collapsed?'+':'−';
+ el('collapseAvatar').setAttribute('aria-expanded',String(!collapsed));
+ const label=collapsed?'展開 VRM 面板':'收合 VRM 面板';
+ el('collapseAvatar').setAttribute('aria-label',label);el('collapseAvatar').title=label;
+ if(!collapsed)requestAnimationFrame(resize);
+};
+async function ensureScene(){
+ if(renderer)return;
+ if(!lib){
+  const [THREE,{GLTFLoader},{VRMLoaderPlugin,VRMUtils}]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);
+  lib={THREE,GLTFLoader,VRMLoaderPlugin,VRMUtils};
+ }
+ const {THREE}=lib;
+ const candidate=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+ candidate.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));
+ candidate.outputColorSpace=THREE.SRGBColorSpace;
+ candidate.setClearColor(0x000000,0);
+ scene=new THREE.Scene();camera=new THREE.OrthographicCamera(-1,1,1,-1,.001,100);
+ const fill=new THREE.HemisphereLight(0xe1eaff,0x6f7491,1.7);scene.add(fill);
+ const front=new THREE.DirectionalLight(0xffffff,2);front.position.set(1.5,2,3);scene.add(front);
+ const rim=new THREE.DirectionalLight(0x99b0ff,1.2);rim.position.set(-2,1,-1);scene.add(rim);
+ renderer=candidate;host.appendChild(renderer.domElement);
+ renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();note('3D 顯示暫時中斷，請重新整理網頁再試。','error')});
+ observer=new ResizeObserver(resize);observer.observe(host);resize();requestAnimationFrame(animate);
+}
+function resize(){
+ if(!renderer||!camera)return;const width=host.clientWidth,height=host.clientHeight;if(!width||!height)return;
+ renderer.setSize(width,height,false);
+ if(!frameInfo)return;
+ const aspect=width/height;
+ const halfHeight=frameInfo.span/2*Math.max(1,.65/aspect);
+ camera.left=-halfHeight*aspect;camera.right=halfHeight*aspect;camera.top=halfHeight;camera.bottom=-halfHeight;
+ camera.position.set(frameInfo.x,frameInfo.y,frameInfo.z+Math.max(frameInfo.span*3,1));
+ camera.lookAt(frameInfo.x,frameInfo.y,frameInfo.z);camera.updateProjectionMatrix();
+}
+function calculateFrame(model){
+ const {THREE}=lib;
+ model.scene.updateMatrixWorld(true);
+ const box=new THREE.Box3().setFromObject(model.scene);
+ if(box.isEmpty())throw Error('VRM 沒有可顯示的模型。');
+ const size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+ const rawHead=model.humanoid.getRawBoneNode('head'),rawHips=model.humanoid.getRawBoneNode('hips');
+ const head=rawHead?.getWorldPosition(new THREE.Vector3())||new THREE.Vector3(center.x,box.min.y+size.y*.84,center.z);
+ const hips=rawHips?.getWorldPosition(new THREE.Vector3())||new THREE.Vector3(center.x,box.min.y+size.y*.45,center.z);
+ const headToHip=Math.max(head.y-hips.y,size.y*.20,.15),top=Math.max(head.y+headToHip*.25,Math.min(box.max.y,head.y+headToHip*.65));
+ const waist=hips.y+headToHip*.04,span=Math.max((top-waist)*1.12,.35);
+ frameInfo={x:(head.x+hips.x)/2,y:(top+waist)/2,z:(head.z+hips.z)/2,span};
+}
+function prepareBones(model){
+ const {THREE}=lib;
+ const names=['head','neck','chest','upperChest','spine','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftHand','rightHand'];
+ bones={};
+ for(const name of names){const node=model.humanoid.getNormalizedBoneNode(name);if(node)bones[name]={node,rest:node.quaternion.clone()}}
+ for(const side of ['left','right']){
+  const upper=bones[side+'UpperArm'],lower=bones[side+'LowerArm'];
+  if(upper&&lower){const direction=lower.node.position.clone();if(direction.lengthSq()>.00001){upper.armDir=direction.normalize();upper.side=Math.sign(direction.x)||(side==='left'?1:-1);upper.temp=new THREE.Quaternion();upper.target=new THREE.Vector3()}}
+ }
+}
+function pose(name,x,y,z){
+ const b=bones[name];if(!b)return;
+ const {THREE}=lib;const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z,'XYZ'));
+ b.node.quaternion.copy(b.rest).multiply(q);
+}
+function armPose(side,motion,t){
+ const b=bones[side+'UpperArm'];if(!b?.armDir)return;
+ const amount=motion*(.5+.5*Math.sin(t*1.9+gestureSeed+(side==='left'?0:2.7)));
+ b.target.set(b.side*(.25+amount*.25),-.94+amount*.25,.09+amount*.45).normalize();
+ b.temp.setFromUnitVectors(b.armDir,b.target);
+ b.node.quaternion.copy(b.rest).multiply(b.temp);
+ pose(side+'LowerArm',.04+amount*.12,-b.side*(.12+amount*.43),0);
+}
+function setExpression(manager,name,value){if(manager?.getValue(name)!==null&&manager?.getValue(name)!==undefined)manager.setValue(name,value)}
+function animate(now){
+ requestAnimationFrame(animate);
+ const dt=Math.min(.05,Math.max(0,(now-(lastTime||now))/1000));lastTime=now;
+ if(!vrm||!renderer||!host.clientWidth||!host.clientHeight||document.hidden)return;
+ const t=now/1000,active=speaking?1:0,breath=Math.sin(t*1.7),talk=Math.sin(t*3.1+gestureSeed),sway=Math.sin(t*.8);
+ pose('spine',.014*breath, .025*sway, .018*sway);
+ pose('chest',.014*breath+.015*active*talk, .028*active*talk,0);
+ pose('neck',.01*breath,0,.015*sway);
+ pose('head',.022*breath+.065*active*Math.sin(t*3.3+gestureSeed),.045*sway+.035*active*talk,.026*sway+.025*active*talk);
+ armPose('left',active,t);armPose('right',active*.75,t);
+ if(!blinkAt)blinkAt=now+1700+Math.random()*2200;
+ let blink=0;const since=now-blinkAt;
+ if(since>=0){if(since<170)blink=Math.sin(Math.PI*since/170);else blinkAt=now+2200+Math.random()*4000}
+ const manager=vrm.expressionManager;
+ if(manager?.getValue('blink')!=null)setExpression(manager,'blink',blink);else{setExpression(manager,'blinkLeft',blink);setExpression(manager,'blinkRight',blink);}
+ const pulse=Math.max(0,1-(now-boundaryAt)/165);
+ const target=speaking?Math.min(.9,.12+.64*Math.abs(Math.sin(t*9.7+gestureSeed))+.2*pulse):0;
+ mouthOpen+=(target-mouthOpen)*Math.min(1,dt*19);
+ const vowels=['aa','ih','ou','ee','oh'];
+ const available=vowels.filter(v=>manager?.getValue(v)!=null);
+ const shape=available.includes(mouthShape)?mouthShape:available[0];
+ for(const v of available)setExpression(manager,v,v===shape?mouthOpen:0);
+ vrm.update(dt);renderer.render(scene,camera);
+}
+function discardModel(){
+ if(!vrm)return;scene?.remove(vrm.scene);lib?.VRMUtils.deepDispose(vrm.scene);vrm=null;bones={};frameInfo=null;mouthOpen=0;
+ if(renderer&&scene&&camera)renderer.render(scene,camera);
+}
+function showEmpty(){
+ el('avatarEmpty').hidden=false;el('avatarFilename').textContent='尚未選擇角色';el('removeVrm').disabled=true;stageState();
+}
+async function loadAvatar(file){
+ if(!file||loading)return;
+ if(!/\.vrm$/i.test(file.name)){note('請選擇 .vrm 格式的檔案。','error');return}
+ if(file.size>100*1024*1024){note('檔案超過 100 MB，請先簡化模型後再匯入。','error');return}
+ const request=++loadId;loading=true;stageState();el('chooseVrm').disabled=true;el('removeVrm').disabled=true;
+ note('正在讀取 VRM 模型與 3D 函式庫…');
+ let loaded=null;
+ try{
+  await ensureScene();
+  const buffer=await file.arrayBuffer(),view=new DataView(buffer);
+  if(view.byteLength<12||view.getUint32(0,true)!==0x46546c67)throw Error('invalid VRM');
+  const {THREE,GLTFLoader,VRMLoaderPlugin,VRMUtils}=lib;
+  const manager=new THREE.LoadingManager();manager.setURLModifier(url=>{if(/^(blob:|data:)/i.test(url))return url;throw Error('VRM contains external resource')});
+  const loader=new GLTFLoader(manager);loader.register(parser=>new VRMLoaderPlugin(parser));
+  const gltf=await loader.parseAsync(buffer,'');loaded=gltf.userData.vrm;
+  if(!loaded){VRMUtils.deepDispose(gltf.scene);throw Error('not VRM')}
+  if(request!==loadId){VRMUtils.deepDispose(loaded.scene);loaded=null;return;}
+  VRMUtils.rotateVRM0(loaded);
+  loaded.scene.traverse(obj=>{obj.frustumCulled=false});
+  // Keep the old model visible until the new model has passed validation.
+  const oldFrame=frameInfo;try{calculateFrame(loaded)}catch(e){frameInfo=oldFrame;throw e}
+  const newFrame=frameInfo;discardModel();vrm=loaded;loaded=null;frameInfo=newFrame;
+  scene.add(vrm.scene);prepareBones(vrm);mouthOpen=0;blinkAt=0;resize();
+  el('avatarEmpty').hidden=true;el('avatarFilename').textContent=file.name;
+  const hasMouth=['aa','ih','ou','ee','oh'].some(v=>vrm.expressionManager?.getValue(v)!=null);
+  note(hasMouth?'角色已載入，可開始聊天或按「試聽語音」。':'角色已載入，但未提供標準嘴型表情；仍會顯示頭部與身體動作。',hasMouth?'ok':'');
+ }catch(error){
+  if(loaded)lib?.VRMUtils.deepDispose(loaded.scene);
+  note('VRM 載入失敗。請確認檔案完整、瀏覽器支援 WebGL，並可連線至 3D 函式庫。','error');
+  if(!vrm)showEmpty();
+ }finally{loading=false;el('chooseVrm').disabled=false;el('removeVrm').disabled=!vrm;stageState()}
+}
+el('chooseVrm').onclick=()=>el('vrmFile').click();
+el('vrmFile').onchange=()=>{const file=el('vrmFile').files?.[0];el('vrmFile').value='';if(file)loadAvatar(file)};
+el('removeVrm').onclick=()=>{if(loading)return;loadId++;cancelSpeech();discardModel();showEmpty();note('角色已移除。')};
+stage.addEventListener('dragover',event=>{event.preventDefault();if(!loading)stage.classList.add('dragging')});
+stage.addEventListener('dragleave',()=>stage.classList.remove('dragging'));
+stage.addEventListener('drop',event=>{event.preventDefault();stage.classList.remove('dragging');const file=event.dataTransfer?.files?.[0];if(file)loadAvatar(file)});
+</script>
+
 </body>
 </html>
