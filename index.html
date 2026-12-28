@@ -62,6 +62,31 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
 @media(max-height:700px) and (min-width:761px){.avatar-stage{height:clamp(125px,35dvh,270px)}.workspace:not(.avatar-collapsed) .prompt small{display:none}}
 @media(max-height:600px) and (max-width:760px){.avatar-stage{height:110px}.avatar-empty{flex-direction:row}.avatar-empty p{display:none}.workspace:not(.avatar-collapsed) .welcome p{display:none}}
 
+/* Interactive 3D world */
+.world-toggle{padding:8px 11px;font-size:12px;font-weight:700;white-space:nowrap;color:#c7d2ff}
+.world-toggle[aria-pressed="true"]{background:#313b62;border-color:#697bb0}
+.world-view{position:relative;flex:1;min-height:0;overflow:hidden;background:#0b101d;isolation:isolate}
+.world-host{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden}
+.world-host:active{cursor:grabbing}.world-host:focus{outline:none}.world-host canvas{display:block;width:100%;height:100%}
+.world-hud{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:2;pointer-events:none}
+.hud-panel{background:#111828de;border:1px solid #6276a64d;border-radius:13px;padding:13px 15px;box-shadow:0 7px 30px #0004;max-width:310px}
+.hud-panel b{font-size:15px;letter-spacing:.025em}.hud-panel p{margin:6px 0 0;font-size:12px;line-height:1.55;color:#b9c8e5}
+.hud-score{display:flex;align-items:center;gap:9px;margin-top:10px;font-size:12px;font-weight:700;color:#beeaff}
+.hud-dots{display:flex;gap:5px}.hud-dots i{width:19px;height:5px;background:#354357;border-radius:9px}.hud-dots i.filled{background:#75e5ee;box-shadow:0 0 9px #75e5ee99}
+.world-reset{pointer-events:auto;font-size:12px;background:#111828de;padding:8px 12px}
+.world-crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:5px;height:5px;background:#d6e3ff99;border-radius:50%;pointer-events:none}
+.world-help{position:absolute;bottom:18px;left:18px;right:18px;display:flex;align-items:end;justify-content:space-between;gap:12px;pointer-events:none}
+.world-hint{background:#101726e8;color:#ccd6ec;border:1px solid #405377;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5;max-width:270px}
+.world-interact{pointer-events:auto;display:flex;flex-direction:column;align-items:center;min-width:110px;padding:12px 18px;border-color:#7189ba;background:#d1e3ff;color:#17263a;font-weight:750;box-shadow:0 10px 26px #0006}
+.world-interact:hover:not(:disabled){color:#f2f6ff;background:#334b78}.world-interact:disabled{background:#182235;color:#a5b0c9;border-color:#4b5871;opacity:.85}
+.world-interact small{font-size:10px;font-weight:500;margin-top:2px}.world-toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);width:max-content;max-width:85%;pointer-events:none;z-index:3;background:#173145e8;color:#e1f8ff;border:1px solid #82d9ed75;border-radius:10px;padding:10px 14px;font-size:13px;text-align:center}
+.world-toast:empty{display:none}.world-dpad{display:none;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,43px);gap:5px;pointer-events:auto}.world-dpad button{padding:0;font-size:17px;background:#182337df;touch-action:none;border-color:#536789;user-select:none;-webkit-user-select:none}.world-dpad button:active{background:#698bc3;color:#10192b}.world-dpad .up{grid-column:2}.world-dpad .left{grid-column:1;grid-row:2}.world-dpad .down{grid-column:2;grid-row:2}.world-dpad .right{grid-column:3;grid-row:2}
+.world-chat{position:absolute;right:16px;bottom:16px;top:16px;width:min(460px,calc(100% - 32px));background:#111622f5;border:1px solid #52668c;border-radius:18px;box-shadow:0 18px 60px #0009;z-index:5;display:flex;flex-direction:column;overflow:hidden}
+.world-chat-head{height:48px;flex:none;padding:8px 14px 8px 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.world-chat-head b{font-size:13px}.world-chat-head button{padding:6px 10px;font-size:12px}.world-chat-content{display:flex;flex:1;min-height:0;overflow:hidden}.world-chat .conversation{width:100%}.world-chat .welcome{padding:20px}.world-chat .emblem{display:none}.world-chat .welcome h1{font-size:25px}.world-chat .welcome p{font-size:12px;margin-bottom:15px}.world-chat .prompt{min-height:54px;padding:9px 11px}.world-chat .feed{padding:22px 15px;gap:20px}.world-chat .composer-area{padding:9px 11px 12px}.world-chat .composer-hint{font-size:10px}.world-chat .footnote{font-size:10px}.world-chat .message-text{font-size:14px}
+@media(max-width:760px){.world-toggle{font-size:11px;padding:7px 8px}.head-actions{gap:5px}.header-left{gap:7px}.role-button{font-size:11px;padding:7px 8px}.heading{max-width:23vw}.model{max-width:25vw;overflow:hidden;text-overflow:ellipsis}.status-text{display:none}.world-hud{top:10px;left:10px;right:10px}.hud-panel{padding:10px 11px;max-width:220px}.hud-panel b{font-size:13px}.hud-panel p{font-size:11px}.world-help{left:11px;right:11px;bottom:14px}.world-hint{display:none}.world-dpad{display:grid}.world-toast{bottom:117px;font-size:12px}.world-interact{min-width:85px;padding:11px 12px;font-size:13px}.world-chat{top:12%;bottom:9px;right:9px;width:calc(100% - 18px)}}
+@media(pointer:coarse){.world-dpad{display:grid}.world-hint{display:none}}
+
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js"}}
@@ -80,7 +105,7 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
   <main class="main">
     <header>
       <div class="header-left"><button class="icon-button menu-button" id="menu" aria-label="開啟對話記錄" aria-expanded="false">☰</button><div style="min-width:0"><div class="heading" id="chatTitle">新對話</div><div class="model" id="modelLabel">Gemini 3.1 Flash-Lite</div></div></div>
-      <div class="head-actions"><div id="status" class="status" data-state="offline" role="status"><span class="lamp" aria-hidden="true"></span><span class="status-text" id="statusText">未連線</span></div><button class="role-button" id="avatarSettings" type="button" aria-label="角色設定" title="角色與語音設定">角色</button><button class="icon-button" id="settings" aria-label="API 設定" title="API 設定">⚙</button></div>
+      <div class="head-actions"><div id="status" class="status" data-state="offline" role="status"><span class="lamp" aria-hidden="true"></span><span class="status-text" id="statusText">未連線</span></div><button id="worldToggle" class="world-toggle" type="button" aria-pressed="false">3D 世界</button><button class="role-button" id="avatarSettings" type="button" aria-label="角色設定" title="角色與語音設定">角色</button><button class="icon-button" id="settings" aria-label="API 設定" title="API 設定">⚙</button></div>
     </header>
     <div class="workspace" id="workspace"><section class="conversation" aria-label="聊天區">
     <div class="viewport" id="viewport">
@@ -111,6 +136,22 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
 </section>
 
     </div>
+<section id="worldView" class="world-view" hidden aria-label="Night Station 3D 探索遊戲">
+  <div id="worldHost" class="world-host" tabindex="0" aria-label="3D 遊戲場景；拖曳旋轉視角"></div>
+  <div class="world-crosshair" aria-hidden="true"></div>
+  <div class="world-hud">
+    <div class="hud-panel"><b>Night Station</b><p id="worldMission">探索休息站，收集 3 個能量碎片，恢復控制台。</p><div class="hud-score"><div class="hud-dots" id="worldDots" aria-hidden="true"><i></i><i></i><i></i></div><span id="worldScore">0 / 3</span></div></div>
+    <button type="button" class="world-reset" id="worldReset">重新探索</button>
+  </div>
+  <div class="world-toast" id="worldToast" role="status"></div>
+  <div class="world-help">
+    <div class="world-hint">WASD / 方向鍵移動 · 拖曳視角<br>靠近角色或物件後按 E 互動</div>
+    <div class="world-dpad" aria-label="移動控制"><button type="button" class="up" data-move="w" aria-label="向前">↑</button><button type="button" class="left" data-move="a" aria-label="向左">←</button><button type="button" class="down" data-move="s" aria-label="向後">↓</button><button type="button" class="right" data-move="d" aria-label="向右">→</button></div>
+    <button id="worldInteract" class="world-interact" type="button" disabled><span id="worldAction">靠近物件</span><small>E · 互動</small></button>
+  </div>
+  <div class="world-chat" id="worldChat" hidden><div class="world-chat-head"><b>與 AI 助理對話</b><button id="closeWorldChat" type="button">返回探索</button></div><div id="worldChatContent" class="world-chat-content"></div></div>
+</section>
+
   </main>
 </div>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
@@ -274,6 +315,7 @@ status('offline');render();
 <script type="module">
 const el=id=>document.getElementById(id);
 const stage=el('avatarStage'), host=el('avatarCanvasHost');
+let scenePromise=null;
 let lib, renderer, scene, camera, observer, vrm=null, bones={}, frameInfo, loading=false, loadId=0;
 let lastReply='', speaking=false, voiceActive=false, speechVersion=0, utterance=null, speechTimer=0, boundaryAt=0, mouthShape='aa', gestureSeed=0, lastTime=0, blinkAt=0, mouthOpen=0;
 const speechAvailable=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance!=='undefined';
@@ -345,7 +387,7 @@ el('stopVoice').onclick=()=>{cancelSpeech();note('已停止朗讀。')};
 el('autoSpeak').onchange=()=>{if(!el('autoSpeak').checked){cancelSpeech();note('已關閉自動朗讀。')}else{note('已開啟自動朗讀。')}};
 window.addEventListener('nightchat:reply',event=>{
  lastReply=String(event.detail?.text||'');setVoiceButtons();
- if(vrm&&el('autoSpeak').checked&&lastReply)startSpeech(lastReply);
+ if((vrm||world.active)&&el('autoSpeak').checked&&lastReply)startSpeech(lastReply);
 });
 window.addEventListener('nightchat:send',()=>cancelSpeech());
 window.addEventListener('nightchat:switch',event=>{cancelSpeech();lastReply=String(event.detail?.text||'');setVoiceButtons()});
@@ -360,6 +402,12 @@ el('collapseAvatar').onclick=()=>{
  if(!collapsed)requestAnimationFrame(resize);
 };
 async function ensureScene(){
+ if(renderer)return;
+ if(scenePromise)return scenePromise;
+ scenePromise=createScene();
+ try{await scenePromise}finally{scenePromise=null}
+}
+async function createScene(){
  if(renderer)return;
  if(!lib){
   const [THREE,{GLTFLoader},{VRMLoaderPlugin,VRMUtils}]=await Promise.all([import('three'),import('three/addons/loaders/GLTFLoader.js'),import('@pixiv/three-vrm')]);
@@ -376,11 +424,12 @@ async function ensureScene(){
  const rim=new THREE.DirectionalLight(0x99b0ff,1.2);rim.position.set(-2,1,-1);scene.add(rim);
  renderer=candidate;host.appendChild(renderer.domElement);
  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();note('3D 顯示暫時中斷，請重新整理網頁再試。','error')});
- observer=new ResizeObserver(resize);observer.observe(host);resize();requestAnimationFrame(animate);
+ observer=new ResizeObserver(resize);observer.observe(host);observer.observe(worldHost);resize();requestAnimationFrame(animate);
 }
 function resize(){
- if(!renderer||!camera)return;const width=host.clientWidth,height=host.clientHeight;if(!width||!height)return;
+ if(!renderer||!camera)return;const surface=world.active?worldHost:host,width=surface.clientWidth,height=surface.clientHeight;if(!width||!height)return;
  renderer.setSize(width,height,false);
+ if(world.active&&world.camera){world.camera.aspect=width/height;world.camera.updateProjectionMatrix();return;}
  if(!frameInfo)return;
  const aspect=width/height;
  const halfHeight=frameInfo.span/2*Math.max(1,.65/aspect);
@@ -399,7 +448,7 @@ function calculateFrame(model){
  const hips=rawHips?.getWorldPosition(new THREE.Vector3())||new THREE.Vector3(center.x,box.min.y+size.y*.45,center.z);
  const headToHip=Math.max(head.y-hips.y,size.y*.20,.15),top=Math.max(head.y+headToHip*.25,Math.min(box.max.y,head.y+headToHip*.65));
  const waist=hips.y+headToHip*.04,span=Math.max((top-waist)*1.12,.35);
- frameInfo={x:(head.x+hips.x)/2,y:(top+waist)/2,z:(head.z+hips.z)/2,span};
+ frameInfo={x:(head.x+hips.x)/2,y:(top+waist)/2,z:(head.z+hips.z)/2,span,fullHeight:size.y,minY:box.min.y,centerX:center.x,centerZ:center.z};
 }
 function prepareBones(model){
  const {THREE}=lib;
@@ -428,7 +477,10 @@ function setExpression(manager,name,value){if(manager?.getValue(name)!==null&&ma
 function animate(now){
  requestAnimationFrame(animate);
  const dt=Math.min(.05,Math.max(0,(now-(lastTime||now))/1000));lastTime=now;
- if(!vrm||!renderer||!host.clientWidth||!host.clientHeight||document.hidden)return;
+ const surface=world.active?worldHost:host;
+ if(!renderer||!surface.clientWidth||!surface.clientHeight||document.hidden)return;
+ if(world.active)updateWorld(now,dt);
+ if(vrm){
  const t=now/1000,active=speaking?1:0,breath=Math.sin(t*1.7),talk=Math.sin(t*3.1+gestureSeed),sway=Math.sin(t*.8);
  pose('spine',.014*breath, .025*sway, .018*sway);
  pose('chest',.014*breath+.015*active*talk, .028*active*talk,0);
@@ -447,11 +499,13 @@ function animate(now){
  const available=vowels.filter(v=>manager?.getValue(v)!=null);
  const shape=available.includes(mouthShape)?mouthShape:available[0];
  for(const v of available)setExpression(manager,v,v===shape?mouthOpen:0);
- vrm.update(dt);renderer.render(scene,camera);
+ vrm.update(dt);}
+ if(world.active)renderer.render(world.scene,world.camera);else renderer.render(scene,camera);
 }
 function discardModel(){
- if(!vrm)return;scene?.remove(vrm.scene);lib?.VRMUtils.deepDispose(vrm.scene);vrm=null;bones={};frameInfo=null;mouthOpen=0;
- if(renderer&&scene&&camera)renderer.render(scene,camera);
+ if(!vrm)return;vrm.scene.removeFromParent();lib?.VRMUtils.deepDispose(vrm.scene);vrm=null;bones={};frameInfo=null;mouthOpen=0;
+ if(world.proxy)world.proxy.visible=true;
+ if(renderer&&scene&&camera&&!world.active)renderer.render(scene,camera);
 }
 function showEmpty(){
  el('avatarEmpty').hidden=false;el('avatarFilename').textContent='尚未選擇角色';el('removeVrm').disabled=true;stageState();
@@ -478,7 +532,7 @@ async function loadAvatar(file){
   // Keep the old model visible until the new model has passed validation.
   const oldFrame=frameInfo;try{calculateFrame(loaded)}catch(e){frameInfo=oldFrame;throw e}
   const newFrame=frameInfo;discardModel();vrm=loaded;loaded=null;frameInfo=newFrame;
-  scene.add(vrm.scene);prepareBones(vrm);mouthOpen=0;blinkAt=0;resize();
+  scene.add(vrm.scene);prepareBones(vrm);mouthOpen=0;blinkAt=0;if(world.active)placeWorldAvatar();resize();
   el('avatarEmpty').hidden=true;el('avatarFilename').textContent=file.name;
   const hasMouth=['aa','ih','ou','ee','oh'].some(v=>vrm.expressionManager?.getValue(v)!=null);
   note(hasMouth?'角色已載入，可開始聊天或按「試聽語音」。':'角色已載入，但未提供標準嘴型表情；仍會顯示頭部與身體動作。',hasMouth?'ok':'');
@@ -497,6 +551,192 @@ el('removeVrm').onclick=()=>{if(loading)return;loadId++;cancelSpeech();discardMo
 stage.addEventListener('dragover',event=>{event.preventDefault();if(!loading)stage.classList.add('dragging')});
 stage.addEventListener('dragleave',()=>stage.classList.remove('dragging'));
 stage.addEventListener('drop',event=>{event.preventDefault();stage.classList.remove('dragging');const file=event.dataTransfer?.files?.[0];if(file)loadAvatar(file)});
+// A small original first-person exploration game. The very same VRM and chat session
+// are shared with the ordinary assistant view.
+const world={active:false,entering:false,scene:null,camera:null,player:{x:0,z:6.3,yaw:0,pitch:0},keys:new Set(),chatOpen:false,cells:[],targets:[],colliders:[],count:0,completed:false,near:null,toastTimer:0,npc:{x:0,z:-2.8},npcRoot:null,avatarMount:null,proxy:null,terminalLight:null,drag:null};
+const worldHost=el('worldHost'),worldView=el('worldView'),conversation=el('workspace').querySelector('.conversation');
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+function worldToast(text){
+ clearTimeout(world.toastTimer);el('worldToast').textContent=text;
+ if(text)world.toastTimer=setTimeout(()=>{el('worldToast').textContent=''},3800)
+}
+function updateMission(){
+ el('worldScore').textContent=world.count+' / 3';
+ [...el('worldDots').children].forEach((dot,i)=>dot.classList.toggle('filled',i<world.count));
+ el('worldMission').textContent=world.completed?'任務完成！休息站已恢復供電。':world.count===3?'碎片已集齊。到紫色控制台恢復供電。':'探索休息站，收集 3 個能量碎片，恢復控制台。';
+}
+function createWorld(){
+ if(world.scene)return;
+ const T=lib.THREE,s=new T.Scene();s.background=new T.Color(0x10182b);s.fog=new T.Fog(0x111a2e,15,36);
+ world.scene=s;world.camera=new T.PerspectiveCamera(65,1,.06,100);world.camera.rotation.order='YXZ';
+ const material=(color,emissive=0x000000,intensity=0)=>new T.MeshStandardMaterial({color,roughness:.78,metalness:.25,emissive,emissiveIntensity:intensity});
+ const floor=material(0x263247),wall=material(0x1b263b),metal=material(0x354762),dark=material(0x111a2a),cyan=material(0x70c8db,0x5ec9ee,.8),purple=material(0xac98ff,0x8a74f7,.9),gold=material(0xe0c885,0xc89941,.7);
+ function mesh(geo,mat,x,y,z,parent=s){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m}
+ function box(w,h,d,mat,x,y,z,parent=s){return mesh(new T.BoxGeometry(w,h,d),mat,x,y,z,parent)}
+ function cylinder(rt,rb,h,mat,x,y,z,parent=s,segments=32){return mesh(new T.CylinderGeometry(rt,rb,h,segments),mat,x,y,z,parent)}
+ function label(text,sub,x,y,z,scale=1){
+  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#182337';ctx.fillRect(2,2,508,124);ctx.strokeStyle='#718aaa';ctx.lineWidth=3;ctx.strokeRect(3,3,506,122);
+  ctx.font='bold 36px system-ui, sans-serif';ctx.fillStyle='#d8eaff';ctx.textAlign='center';ctx.fillText(text,256,51);
+  ctx.font='22px system-ui, sans-serif';ctx.fillStyle='#a9c2d7';ctx.fillText(sub,256,91);
+  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
+  const sign=new T.Sprite(new T.SpriteMaterial({map:texture,transparent:true,depthTest:true}));sign.position.set(x,y,z);sign.scale.set(2.6*scale,.65*scale,1);s.add(sign);return sign
+ }
+ s.add(new T.HemisphereLight(0xd0e6ff,0x33445e,2.1));
+ const light=new T.DirectionalLight(0xd4e5ff,2.1);light.position.set(3,7,6);s.add(light);
+ const accent=new T.PointLight(0x62b3ff,13,15);accent.position.set(0,3.3,-3.5);s.add(accent);
+ box(20,.25,18,floor,0,-.15,0);
+ // Subtle floor tiles and navigational inlays.
+ for(let x=-8;x<=8;x+=2)box(.025,.012,17,metal,x,.005,0);
+ for(let z=-8;z<=8;z+=2)box(19,.012,.025,metal,0,.005,z);
+ box(.07,.018,12,cyan,-2.1,.016,0);box(.07,.018,12,cyan,2.1,.016,0);
+ box(20,4.6,.35,wall,0,2.3,-9);box(20,4.6,.35,wall,0,2.3,9);
+ box(.35,4.6,18,wall,-10,2.3,0);box(.35,4.6,18,wall,10,2.3,0);
+ for(const x of [-9.7,9.7]){for(const z of [-6,0,6]){box(.43,4.4,.65,metal,x,2.2,z);box(.47,.08,4,cyan,x,3.75,z)}}
+ for(const x of [-8,-4,0,4,8]){box(.11,.1,.18,cyan,x,2.5,-8.79);box(2.7,.07,.12,metal,x,3.75,-8.78)}
+ // Central observation window with geometric stars, and a low-profile platform.
+ box(8.8,3.1,.16,dark,0,2.65,-8.75);box(8.9,.1,.2,cyan,0,4.18,-8.62);box(8.9,.1,.2,cyan,0,1.12,-8.62);
+ const starMat=material(0xc5e9ff,0x87bfff,1.4);
+ let seed=71;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<50;i++){const r=.014+rand()*.016;mesh(new T.SphereGeometry(r,6,5),starMat,(rand()-.5)*8.15,1.28+rand()*2.75,-8.57)}
+ // Benches, crates, and navigation columns create distinct landmarks.
+ for(const x of [-6,6]){box(2.6,.42,1.05,metal,x,.21,6.1);box(2.6,.22,.94,dark,x,.53,6.1);box(2.6,.5,.18,metal,x,.69,6.58);world.colliders.push({x,z:6.1,r:1.4})}
+ for(const x of [-8,8]){box(.65,3.6,.65,metal,x,1.8,-4.7);box(.71,.07,.71,cyan,x,2.8,-4.7);world.colliders.push({x,z:-4.7,r:.65})}
+ // The assistant stands at the central dock. A simple beacon is visible before a VRM is imported.
+ const npc=world.npc;cylinder(1.18,1.28,.1,metal,npc.x,.05,npc.z);
+ const ring=mesh(new T.TorusGeometry(1.05,.026,8,64),cyan,npc.x,.11,npc.z);ring.rotation.x=-Math.PI/2;
+ world.npcRoot=new T.Group();world.npcRoot.position.set(npc.x,.1,npc.z);s.add(world.npcRoot);
+ world.avatarMount=new T.Group();world.npcRoot.add(world.avatarMount);
+ world.proxy=new T.Group();world.npcRoot.add(world.proxy);
+ cylinder(.31,.39,.56,dark,0,.36,0,world.proxy);mesh(new T.OctahedronGeometry(.37),cyan,0,1.05,0,world.proxy);
+ const halo=mesh(new T.TorusGeometry(.43,.023,8,48),purple,0,1.05,0,world.proxy);halo.rotation.x=Math.PI/2;
+ label('AI 助理','靠近後按 E 聊天',npc.x,2.45,npc.z,1.05);
+ world.targets.push({type:'npc',x:npc.x,z:npc.z,r:2.5,label:'與助理聊天'});world.colliders.push({x:npc.x,z:npc.z,r:.7});
+ // Three collectible crystals. Each is separately interactable.
+ for(const [i,x,z] of [[0,-5.5,2.7],[1,5.7,2.8],[2,5.7,-5.8]]){
+  cylinder(.49,.62,.18,metal,x,.1,z);const core=mesh(new T.OctahedronGeometry(.33),cyan,x,.87,z);const orbRing=mesh(new T.TorusGeometry(.48,.02,6,40),gold,x,.55,z);orbRing.rotation.x=Math.PI/2;
+  const target={type:'cell',x,z,r:1.65,label:'收集能量碎片',index:i,core,ring:orbRing,collected:false};
+  target.sign=label('能量碎片 '+(i+1),'E · 收集',x,1.55,z,.8);
+  world.cells.push(target);world.targets.push(target);world.colliders.push({x,z,r:.33})
+ }
+ // Control terminal; recover power after finding all fragments.
+ const tx=-6.4,tz=-5.6;box(1.4,.92,.92,metal,tx,.46,tz);
+ const screen=box(1.18,.68,.13,purple,tx,1.18,tz+.42);screen.rotation.x=-.12;world.terminalLight=screen.material;
+ box(1.5,.09,1,dark,tx,.96,tz);label('修復控制台','交付 3 個能量碎片',tx,1.95,tz,.95);
+ world.targets.push({type:'terminal',x:tx,z:tz,r:2.15,label:'操作修復控制台'});world.colliders.push({x:tx,z:tz,r:.8});
+ updateMission();
+}
+function placeWorldAvatar(){
+ if(!world.scene)return;
+ world.proxy.visible=!vrm;
+ if(!vrm)return;
+ const f=frameInfo,scale=1.72/Math.max(.1,f.fullHeight||f.span*2);
+ world.avatarMount.scale.setScalar(scale);world.avatarMount.position.set(-(f.centerX||0)*scale,-(f.minY||0)*scale,-(f.centerZ||0)*scale);
+ world.avatarMount.add(vrm.scene);
+}
+function collisionFree(x,z){
+ if(Math.abs(x)>9.35||Math.abs(z)>8.35)return false;
+ return !world.colliders.some(o=>(x-o.x)**2+(z-o.z)**2<(o.r+.28)**2);
+}
+function targetNearby(){
+ let closest=null,distance=Infinity;
+ for(const target of world.targets){if(target.collected)continue;const d=Math.hypot(world.player.x-target.x,world.player.z-target.z);if(d<target.r&&d<distance){closest=target;distance=d}}
+ return closest;
+}
+function updateWorld(now,dt){
+ const p=world.player,keys=world.keys;
+ if(!world.chatOpen&&!document.querySelector('dialog[open]')){
+  let forward=(keys.has('w')?1:0)-(keys.has('s')?1:0),right=(keys.has('d')?1:0)-(keys.has('a')?1:0);
+  const norm=Math.hypot(forward,right)||1,speed=3.1*dt;
+  forward=forward/norm*speed;right=right/norm*speed;
+  const dx=-Math.sin(p.yaw)*forward+Math.cos(p.yaw)*right,dz=-Math.cos(p.yaw)*forward-Math.sin(p.yaw)*right;
+  if(collisionFree(p.x+dx,p.z))p.x+=dx;
+  if(collisionFree(p.x,p.z+dz))p.z+=dz;
+ }
+ world.camera.position.set(p.x,1.62,p.z);world.camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
+ const t=now/1000;
+ if(world.proxy?.visible)world.proxy.position.y=(speaking?.085:.025)*Math.sin(t*(speaking?6:1.5));
+ for(const c of world.cells){if(c.collected)continue;c.core.position.y=.78+.14*Math.sin(t*2.1+c.index);c.core.rotation.y=t*.9+c.index;c.ring.rotation.z=t*.5}
+ if(world.npcRoot){const angle=Math.atan2(p.x-world.npc.x,p.z-world.npc.z),current=world.npcRoot.rotation.y;world.npcRoot.rotation.y+=Math.atan2(Math.sin(angle-current),Math.cos(angle-current))*Math.min(1,dt*5)}
+ world.near=targetNearby();const action=world.near?world.near.label:'靠近物件';
+ if(el('worldAction').textContent!==action)el('worldAction').textContent=action;
+ el('worldInteract').disabled=!world.near||world.chatOpen;
+}
+function setWorldChat(open){
+ world.chatOpen=open;world.keys.clear();el('worldChat').hidden=!open;
+ if(open){el('messageInput').focus();requestAnimationFrame(()=>{el('viewport').scrollTop=el('viewport').scrollHeight})}
+ else {el('messageInput').blur();worldHost.focus?.()}
+}
+function interactWorld(){
+ if(!world.active||world.chatOpen)return;
+ const target=targetNearby();if(!target){worldToast('先靠近角色或發光物件。');return}
+ if(target.type==='npc'){setWorldChat(true);return}
+ if(target.type==='cell'&&!target.collected){target.collected=true;target.core.visible=false;target.ring.visible=false;target.sign.visible=false;world.count++;updateMission();worldToast('能量碎片已收集 '+world.count+' / 3');return}
+ if(target.type==='terminal'){
+  if(world.completed){worldToast('休息站已恢復供電。按「重新探索」可再次挑戰。');return}
+  if(world.count<3){worldToast('控制台需要 3 個能量碎片，目前已收集 '+world.count+' 個。');return}
+  world.completed=true;world.terminalLight.emissive.setHex(0x4ce7a1);world.terminalLight.color.setHex(0x96ffd0);
+  updateMission();worldToast('任務完成！休息站恢復運作。');
+ }
+}
+function resetWorld(){
+ for(const c of world.cells){c.collected=false;c.core.visible=true;c.ring.visible=true;c.sign.visible=true}
+ world.count=0;world.completed=false;world.player={x:0,z:6.3,yaw:0,pitch:0};world.keys.clear();
+ if(world.terminalLight){world.terminalLight.emissive.setHex(0x8a74f7);world.terminalLight.color.setHex(0xac98ff)}
+ updateMission();worldToast('已重新開始探索。');
+}
+async function enterWorld(){
+ if(world.entering||world.active)return;
+ world.entering=true;el('worldToggle').disabled=true;el('worldToggle').textContent='載入中…';
+ try{
+  await ensureScene();
+  try{createWorld()}catch(error){world.scene=null;world.camera=null;world.cells=[];world.targets=[];world.colliders=[];world.npcRoot=null;world.avatarMount=null;world.proxy=null;world.terminalLight=null;throw error}
+  world.active=true;worldView.hidden=false;el('workspace').hidden=true;
+  el('worldChatContent').appendChild(conversation);setWorldChat(false);
+  worldHost.appendChild(renderer.domElement);placeWorldAvatar();resize();worldHost.focus();
+  el('worldToggle').textContent='返回聊天';el('worldToggle').setAttribute('aria-pressed','true');
+  worldToast('拖曳視角，靠近發光物件或 AI 助理互動。');
+ }catch{
+  if(world.active)exitWorld();
+  el('notice').textContent='無法開啟 3D 世界，請確認網路連線與瀏覽器的 WebGL 支援。';el('worldToggle').textContent='3D 世界';
+ }finally{world.entering=false;el('worldToggle').disabled=false}
+}
+function exitWorld(){
+ if(!world.active)return;
+ setWorldChat(false);world.keys.clear();world.active=false;world.drag=null;
+ if(vrm)scene.add(vrm.scene);
+ host.appendChild(renderer.domElement);el('workspace').insertBefore(conversation,el('avatarPanel'));
+ el('workspace').hidden=false;worldView.hidden=true;el('worldToggle').textContent='3D 世界';el('worldToggle').setAttribute('aria-pressed','false');
+ resize();requestAnimationFrame(()=>{el('viewport').scrollTop=el('viewport').scrollHeight})
+}
+el('worldToggle').onclick=()=>world.active?exitWorld():enterWorld();
+el('closeWorldChat').onclick=()=>setWorldChat(false);
+el('worldInteract').onclick=()=>{interactWorld();if(!world.chatOpen)worldHost.focus()};el('worldReset').onclick=()=>{resetWorld();worldHost.focus()};
+const keyMap={arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d',w:'w',a:'a',s:'s',d:'d'};
+window.addEventListener('keydown',event=>{
+ if(!world.active||document.querySelector('dialog[open]'))return;
+ if(event.key==='Escape'){event.preventDefault();world.chatOpen?setWorldChat(false):exitWorld();return}
+ if(world.chatOpen||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(event.target?.tagName||''))return;
+ const key=event.key.toLowerCase();if(keyMap[key]){event.preventDefault();world.keys.add(keyMap[key])}else if(key==='e'&&!event.repeat){event.preventDefault();interactWorld()}
+});
+window.addEventListener('keyup',event=>{const k=keyMap[event.key.toLowerCase()];if(k)world.keys.delete(k)});
+window.addEventListener('blur',()=>{world.keys.clear();world.drag=null});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){world.keys.clear();world.drag=null}});
+for(const button of document.querySelectorAll('[data-move]')){
+ const stop=event=>{world.keys.delete(button.dataset.move);event.preventDefault()};
+ button.addEventListener('pointerdown',event=>{event.preventDefault();button.setPointerCapture(event.pointerId);world.keys.add(button.dataset.move)});
+ button.addEventListener('pointerup',stop);button.addEventListener('pointercancel',stop);button.addEventListener('lostpointercapture',stop)
+}
+worldHost.addEventListener('pointerdown',event=>{
+ if(!world.active||world.chatOpen||event.button!==0)return;event.preventDefault();worldHost.focus();worldHost.setPointerCapture(event.pointerId);world.drag={id:event.pointerId,x:event.clientX,y:event.clientY}
+});
+worldHost.addEventListener('pointermove',event=>{
+ if(!world.drag||world.drag.id!==event.pointerId)return;
+ const dx=event.clientX-world.drag.x,dy=event.clientY-world.drag.y;world.drag.x=event.clientX;world.drag.y=event.clientY;
+ world.player.yaw-=dx*.004;world.player.pitch=clamp(world.player.pitch-dy*.004,-.68,.68);
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])worldHost.addEventListener(type,event=>{if(world.drag?.id===event.pointerId)world.drag=null});
+
 </script>
 
 </body>
