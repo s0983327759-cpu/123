@@ -115,6 +115,39 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
 @media(max-width:760px),(pointer:coarse){.pk-move{display:grid}.pk-touch{display:flex}.pk-help{display:none}.pk-hud{top:10px;left:10px;right:10px}.pk-status{padding:10px 12px;max-width:70%}.pk-title{font-size:15px}.pk-time{font-size:21px;margin-top:4px}.pk-info{font-size:11px;gap:8px;margin:6px 0}.pk-kicker{font-size:9px}.pk-message{font-size:10px}.pk-actions button{font-size:11px;padding:8px 9px}.pk-controls{left:12px;right:12px;bottom:14px}.pk-toast{bottom:120px}.pk-finish-card{padding:22px}}
 @media(max-height:600px) and (pointer:coarse){.pk-move{grid-template-columns:repeat(3,39px);grid-template-rows:repeat(2,39px)}.pk-touch .jump{min-height:53px;min-width:62px}.pk-touch button{min-height:35px}.pk-status{padding:8px 10px}.pk-message{display:none}}
 
+/* PULSE DUO — an original four-lane duet rhythm game */
+.duo-view{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;background:radial-gradient(ellipse at 50% 0%,#2b2850 0,#111725 52%,#0d1018 85%);isolation:isolate}
+.duo-top{flex:none;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid #53618a32}
+.duo-title{min-width:0}.duo-title b{display:block;font-size:18px;font-weight:800;letter-spacing:.12em;color:#e6deff}.duo-title small{font-size:11px;color:#a4acc6}
+.duo-stats{display:flex;gap:19px;align-items:center;flex-wrap:wrap}.duo-stat{min-width:53px}.duo-stat span{display:block;color:#a3b0d0;font-size:11px}.duo-stat strong{display:block;font-size:22px;font-weight:750;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#e8efff}
+.duo-stat.sync strong{color:#a9f2e4}.duo-top-actions{display:flex;align-items:center;gap:8px}.duo-difficulty{color:var(--text);border:1px solid #54648c;background:#1a2439;border-radius:9px;padding:8px;font-size:12px}
+.duo-start{font-size:13px;min-width:70px;white-space:nowrap}.duo-stage{flex:1;min-height:145px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.duo-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 35% 58%,#5a70e02b,transparent 40%),radial-gradient(ellipse at 65% 55%,#dc79f932,transparent 40%)}
+.duo-host{position:absolute;inset:0}.duo-host canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.duo-role-labels{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(460px,82%);display:flex;justify-content:space-around;pointer-events:none;z-index:1}
+.duo-role-labels span{font-size:11px;color:#dbe4ff;padding:5px 9px;border:1px solid #6276aa66;background:#141c31a8;border-radius:12px}
+.duo-comment{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;text-align:center;z-index:2;background:#121a30d9;border:1px solid #7288b54d;color:#e3e8ff;border-radius:12px;padding:8px 13px;font-size:12px;line-height:1.5;pointer-events:none}
+.duo-stage-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#bac8e2;font-size:12px;padding:25px}
+.duo-rhythm{width:min(720px,100%);margin:auto;padding:0 14px 12px;flex:none;display:flex;flex-direction:column;gap:8px}
+.duo-track{position:relative;height:clamp(165px,30dvh,260px);overflow:hidden;border:1px solid #6278ae66;border-radius:16px;background:linear-gradient(180deg,#26334fa8,#11192ddf 85%);box-shadow:0 12px 38px #0005}
+.duo-lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}.duo-lanes div{border-right:1px solid #7b91bf25}.duo-lanes div:last-child{border:none}
+.duo-lanes div:nth-child(1){background:#4666b418}.duo-lanes div:nth-child(2){background:#638b9c12}.duo-lanes div:nth-child(3){background:#9c70dc13}.duo-lanes div:nth-child(4){background:#bd779a13}
+.duo-receptors{position:absolute;left:0;right:0;top:78%;transform:translateY(-50%);display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none;z-index:2;background:#c8d9ff0b;border-top:1px solid #b7d1fa99;border-bottom:1px solid #b7d1fa99;padding:4px 0}
+.duo-receptor{justify-self:center;display:grid;place-items:center;width:42px;height:35px;border:2px solid #8d9dbf;border-radius:10px;color:#adbddd;font-size:22px;font-weight:800;transition:background .09s}
+.duo-receptor.hit{background:#7df1c9;color:#102c38;border-color:#cefde8;box-shadow:0 0 20px #7df1c966}
+.duo-receptor.miss{background:#b94963;color:#fff;border-color:#ff9aad}
+.duo-notes{position:absolute;inset:0;pointer-events:none}.duo-note{position:absolute;transform:translate(-50%,-50%);width:43px;height:35px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:23px;color:#17263a;box-shadow:0 0 12px #b0d2ff55;z-index:3}
+.duo-note.l0{background:#a5bfff}.duo-note.l1{background:#94e7d6}.duo-note.l2{background:#c6a6ff}.duo-note.l3{background:#ffafca}
+.duo-judgement{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:20px;font-weight:850;color:#dce6ff;pointer-events:none;z-index:4;text-shadow:0 2px 10px #0009;letter-spacing:.1em}
+.duo-judgement.perfect{color:#a5ffdc}.duo-judgement.good{color:#bbd4ff}.duo-judgement.okay{color:#f6d7a1}.duo-judgement.miss{color:#ff9bb4}
+.duo-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.duo-key{background:#26334c;border-color:#677da4;font-size:19px;padding:8px 4px;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:800}.duo-key small{display:block;color:#b1c1dc;font-size:10px;font-weight:500;margin-top:2px}.duo-key:active{background:#a6b8e6;color:#142039}
+.duo-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:#aab6cd;min-height:22px}.duo-bottom label{display:flex;align-items:center;gap:7px;white-space:nowrap}.duo-bottom input{accent-color:#a7bbec}.duo-song-progress{height:4px;background:#38435b;border-radius:5px;overflow:hidden}.duo-song-progress i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#a7b9ff,#8de6d4)}
+.duo-result{position:absolute;inset:0;background:#070b16a8;z-index:6;display:flex;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(5px)}
+.duo-result-card{width:min(420px,100%);background:#1b253c;border:1px solid #8099ca;border-radius:21px;padding:24px;text-align:center;max-height:92%;overflow:auto;box-shadow:0 20px 65px #0009}
+.duo-result-card h2{font-size:25px;margin:0 0 8px;color:#e1eaff}.duo-result-card p{color:#c1d4ec;font-size:13px;line-height:1.55;margin:0 0 16px}.duo-result-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.duo-result-stat{border:1px solid #546588;border-radius:10px;padding:10px 4px}.duo-result-stat small{display:block;color:#a4b6d4;font-size:11px}.duo-result-stat strong{font-size:23px;color:#e2efff;display:block;margin-top:4px;font-variant-numeric:tabular-nums}.duo-result-card button{width:100%;margin-top:8px}
+@media(max-width:760px){.duo-top{padding:9px 10px;gap:8px;flex-wrap:wrap}.duo-title b{font-size:15px}.duo-title small{font-size:10px}.duo-stats{gap:10px;margin-left:auto}.duo-stat{min-width:43px}.duo-stat span{font-size:10px}.duo-stat strong{font-size:17px}.duo-top-actions{width:100%;justify-content:space-between}.duo-difficulty{padding:6px;font-size:11px}.duo-start{padding:7px 12px;font-size:12px}.duo-stage{min-height:125px}.duo-rhythm{padding:0 9px 10px;gap:6px}.duo-track{height:clamp(145px,26dvh,210px)}.duo-receptor,.duo-note{width:36px;height:33px;font-size:20px}.duo-key{padding:7px 4px;font-size:17px}.duo-key small{font-size:9px}.duo-comment{font-size:11px;padding:6px 8px}.duo-result-card{padding:18px}.duo-bottom{font-size:10px}}
+@media(max-height:600px) and (max-width:760px){.duo-stage{min-height:100px}.duo-top{padding:5px 8px}.duo-track{height:120px}.duo-bottom{font-size:9px}.duo-role-labels{top:5px}.duo-key{padding:4px}}
+
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js"}}
@@ -203,11 +236,56 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
   </div>
 </section>
 
+<section id="duoView" class="duo-view" hidden aria-label="Pulse Duo AI 雙人節奏舞蹈">
+  <div class="duo-top">
+    <div class="duo-title"><b>PULSE DUO</b><small>原創舞曲 · 120 BPM</small></div>
+    <div class="duo-stats">
+      <div class="duo-stat"><span>分數</span><strong id="duoScore">0</strong></div>
+      <div class="duo-stat"><span>連擊</span><strong id="duoCombo">0</strong></div>
+      <div class="duo-stat sync"><span>默契值</span><strong id="duoSync">—</strong></div>
+    </div>
+    <div class="duo-top-actions"><select id="duoDifficulty" class="duo-difficulty" aria-label="節奏難度"><option value="easy">休閒</option><option value="normal" selected>標準</option><option value="hard">挑戰</option></select><button class="primary duo-start" type="button" id="duoStart">開始</button></div>
+  </div>
+  <div class="duo-stage">
+    <div id="duoHost" class="duo-host"></div>
+    <div id="duoFallback" class="duo-stage-fallback" hidden>3D 角色暫不可用，仍可進行節奏挑戰。</div>
+    <div class="duo-role-labels" aria-hidden="true"><span>你</span><span>AI 舞伴</span></div>
+    <div class="duo-comment" id="duoComment" role="status">準備好了嗎？跟我一起抓住節拍！</div>
+  </div>
+  <div class="duo-rhythm">
+    <div class="duo-track" aria-label="節奏提示">
+      <div class="duo-lanes" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+      <div class="duo-notes" id="duoNotes" aria-hidden="true"></div>
+      <div class="duo-receptors" aria-hidden="true"><div class="duo-receptor" id="duoR0">←</div><div class="duo-receptor" id="duoR1">↓</div><div class="duo-receptor" id="duoR2">↑</div><div class="duo-receptor" id="duoR3">→</div></div>
+      <div class="duo-judgement" id="duoJudgement" aria-live="off">READY</div>
+    </div>
+    <div class="duo-keys" aria-label="方向節奏按鍵">
+      <button type="button" class="duo-key" data-duo-lane="0" aria-label="左">←<small>A</small></button>
+      <button type="button" class="duo-key" data-duo-lane="1" aria-label="下">↓<small>S</small></button>
+      <button type="button" class="duo-key" data-duo-lane="2" aria-label="上">↑<small>W</small></button>
+      <button type="button" class="duo-key" data-duo-lane="3" aria-label="右">→<small>D</small></button>
+    </div>
+    <div class="duo-song-progress"><i id="duoBar"></i></div>
+    <div class="duo-bottom"><span id="duoTime">00:00 / 00:32</span><label><input type="checkbox" id="duoPractice"> 無聲練習</label><label>音量 <input type="range" id="duoVolume" min="0" max="1" step=".05" value=".8" aria-label="音樂音量" style="width:65px"></label></div>
+  </div>
+  <audio id="duoAudio" preload="none" src="assets/pulse-duo.mp3" hidden></audio>
+  <div id="duoResult" class="duo-result" hidden>
+    <div class="duo-result-card"><h2 id="duoResultTitle">舞曲完成！</h2><p id="duoResultText">你和舞伴一起完成演出。</p>
+      <div class="duo-result-grid">
+        <div class="duo-result-stat"><small>分數</small><strong id="duoFinalScore">0</strong></div><div class="duo-result-stat"><small>默契值</small><strong id="duoFinalSync">0%</strong></div>
+        <div class="duo-result-stat"><small>最高連擊</small><strong id="duoFinalCombo">0</strong></div><div class="duo-result-stat"><small>完美判定</small><strong id="duoFinalPerfect">0</strong></div>
+      </div>
+      <button type="button" class="primary" id="duoAgain">再跳一次</button><button type="button" id="duoAskAI">請 AI 舞伴評論這一局</button><button type="button" id="duoExit">返回聊天</button>
+    </div>
+  </div>
+</section>
+
   </main>
 </div>
 <dialog id="gameMenuDialog" aria-labelledby="gameMenuTitle">
   <div class="dialog-top"><h2 id="gameMenuTitle">選擇遊戲</h2><button class="icon-button" id="closeGameMenu" type="button" aria-label="關閉遊戲選單">×</button></div>
   <div class="game-menu">
+    <button type="button" id="chooseDuo" class="game-choice"><span class="game-art" aria-hidden="true">♫</span><span><b>Pulse Duo · AI 節奏舞蹈</b><small>聽著原創舞曲，與 VRoid 舞伴同步跳舞並挑戰連擊。</small></span></button>
     <button type="button" id="chooseParkour" class="game-choice"><span class="game-art" aria-hidden="true">⤴</span><span><b>Skyline Run · 3D 跑酷</b><small>跳躍、疾跑，越過高空平台並挑戰最短通關時間。</small></span></button>
     <button type="button" id="chooseExploration" class="game-choice"><span class="game-art" aria-hidden="true">✦</span><span><b>Night Station · 3D 探索</b><small>探索科幻休息站、收集碎片，與 VRoid AI 助理聊天。</small></span></button>
   </div>
@@ -369,6 +447,7 @@ $('composer').addEventListener('submit',async e=>{
   finally{clearTimeout(timeout);controller=null;busy=false;render();$('messageInput').focus()}
 });
 $('stop').onclick=()=>controller?.abort();
+window.addEventListener('nightchat:danceResult',event=>{const text=String(event.detail?.text||'');if(!text)return;if(busy){setNotice('目前正在等待 AI 回覆，請稍後再試。');return}$('messageInput').value=text;resizeInput();$('messageInput').focus();$('composer').requestSubmit();});
 status('offline');render();
 </script>
 <script type="module">
@@ -446,7 +525,7 @@ el('stopVoice').onclick=()=>{cancelSpeech();note('已停止朗讀。')};
 el('autoSpeak').onchange=()=>{if(!el('autoSpeak').checked){cancelSpeech();note('已關閉自動朗讀。')}else{note('已開啟自動朗讀。')}};
 window.addEventListener('nightchat:reply',event=>{
  lastReply=String(event.detail?.text||'');setVoiceButtons();
- if(!pk.active&&(vrm||world.active)&&el('autoSpeak').checked&&lastReply)startSpeech(lastReply);
+ if(!duo.active&&!pk.active&&(vrm||world.active)&&el('autoSpeak').checked&&lastReply)startSpeech(lastReply);
 });
 window.addEventListener('nightchat:send',()=>cancelSpeech());
 window.addEventListener('nightchat:switch',event=>{cancelSpeech();lastReply=String(event.detail?.text||'');setVoiceButtons()});
@@ -483,11 +562,12 @@ async function createScene(){
  const rim=new THREE.DirectionalLight(0x99b0ff,1.2);rim.position.set(-2,1,-1);scene.add(rim);
  renderer=candidate;host.appendChild(renderer.domElement);
  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();note('3D 顯示暫時中斷，請重新整理網頁再試。','error')});
- observer=new ResizeObserver(resize);observer.observe(host);observer.observe(worldHost);observer.observe(parkourHost);resize();requestAnimationFrame(animate);
+ observer=new ResizeObserver(resize);observer.observe(host);observer.observe(worldHost);observer.observe(parkourHost);observer.observe(duoHost);resize();requestAnimationFrame(animate);
 }
 function resize(){
- if(!renderer||!camera)return;const surface=pk.active?parkourHost:world.active?worldHost:host,width=surface.clientWidth,height=surface.clientHeight;if(!width||!height)return;
+ if(!renderer||!camera)return;const surface=duo.active?duoHost:pk.active?parkourHost:world.active?worldHost:host,width=surface.clientWidth,height=surface.clientHeight;if(!width||!height)return;
  renderer.setSize(width,height,false);
+ if(duo.active&&duo.camera){duo.camera.aspect=width/height;duo.camera.updateProjectionMatrix();return;}
  if(pk.active&&pk.camera){pk.camera.aspect=width/height;pk.camera.updateProjectionMatrix();return;}
  if(world.active&&world.camera){world.camera.aspect=width/height;world.camera.updateProjectionMatrix();return;}
  if(!frameInfo)return;
@@ -512,9 +592,9 @@ function calculateFrame(model){
 }
 function prepareBones(model){
  const {THREE}=lib;
- const names=['head','neck','chest','upperChest','spine','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftHand','rightHand'];
+ const names=['head','neck','chest','upperChest','spine','hips','leftUpperArm','rightUpperArm','leftLowerArm','rightLowerArm','leftHand','rightHand','leftUpperLeg','rightUpperLeg','leftLowerLeg','rightLowerLeg'];
  bones={};
- for(const name of names){const node=model.humanoid.getNormalizedBoneNode(name);if(node)bones[name]={node,rest:node.quaternion.clone()}}
+ for(const name of names){const node=model.humanoid.getNormalizedBoneNode(name);if(node)bones[name]={node,rest:node.quaternion.clone(),restPos:node.position.clone()}}
  for(const side of ['left','right']){
   const upper=bones[side+'UpperArm'],lower=bones[side+'LowerArm'];
   if(upper&&lower){const direction=lower.node.position.clone();if(direction.lengthSq()>.00001){upper.armDir=direction.normalize();upper.side=Math.sign(direction.x)||(side==='left'?1:-1);upper.temp=new THREE.Quaternion();upper.target=new THREE.Vector3()}}
@@ -536,8 +616,8 @@ function armPose(side,motion,t){
 function setExpression(manager,name,value){if(manager?.getValue(name)!==null&&manager?.getValue(name)!==undefined)manager.setValue(name,value)}
 function animate(now){
  requestAnimationFrame(animate);
- const dt=Math.min(.05,Math.max(0,(now-(lastTime||now))/1000));lastTime=now;
- const surface=pk.active?parkourHost:world.active?worldHost:host;
+ const dt=Math.min(.05,Math.max(0,(now-(lastTime||now))/1000));lastTime=now;if(duo.active)return;
+ const surface=duo.active?duoHost:pk.active?parkourHost:world.active?worldHost:host;
  if(!renderer||!surface.clientWidth||!surface.clientHeight||document.hidden)return;
  if(pk.active){updateParkour(now,dt);renderer.render(pk.scene,pk.camera);return;}
  if(world.active)updateWorld(now,dt);
@@ -565,8 +645,8 @@ function animate(now){
 }
 function discardModel(){
  if(!vrm)return;vrm.scene.removeFromParent();lib?.VRMUtils.deepDispose(vrm.scene);vrm=null;bones={};frameInfo=null;mouthOpen=0;
- if(world.proxy)world.proxy.visible=true;
- if(renderer&&scene&&camera&&!world.active)renderer.render(scene,camera);
+ if(world.proxy)world.proxy.visible=true;if(duo.proxy)duo.proxy.visible=true;
+ if(renderer&&scene&&camera&&!world.active&&!duo.active)renderer.render(scene,camera);
 }
 function showEmpty(){
  el('avatarEmpty').hidden=false;el('avatarFilename').textContent='尚未選擇角色';el('removeVrm').disabled=true;stageState();
@@ -593,7 +673,7 @@ async function loadAvatar(file){
   // Keep the old model visible until the new model has passed validation.
   const oldFrame=frameInfo;try{calculateFrame(loaded)}catch(e){frameInfo=oldFrame;throw e}
   const newFrame=frameInfo;discardModel();vrm=loaded;loaded=null;frameInfo=newFrame;
-  scene.add(vrm.scene);prepareBones(vrm);mouthOpen=0;blinkAt=0;if(world.active)placeWorldAvatar();resize();
+  scene.add(vrm.scene);prepareBones(vrm);mouthOpen=0;blinkAt=0;if(world.active)placeWorldAvatar();if(duo.active){try{createDuoScene();duoHost.appendChild(renderer.domElement);placeDuoAvatar();el('duoFallback').hidden=true}catch{}}resize();
   el('avatarEmpty').hidden=true;el('avatarFilename').textContent=file.name;
   const hasMouth=['aa','ih','ou','ee','oh'].some(v=>vrm.expressionManager?.getValue(v)!=null);
   note(hasMouth?'角色已載入，可開始聊天或按「試聽語音」。':'角色已載入，但未提供標準嘴型表情；仍會顯示頭部與身體動作。',hasMouth?'ok':'');
@@ -770,7 +850,7 @@ function exitWorld(){
  el('workspace').hidden=false;worldView.hidden=true;el('worldToggle').textContent='遊戲';el('worldToggle').setAttribute('aria-pressed','false');
  resize();requestAnimationFrame(()=>{el('viewport').scrollTop=el('viewport').scrollHeight})
 }
-el('worldToggle').onclick=()=>pk.active?exitParkour():world.active?exitWorld():el('gameMenuDialog').showModal();
+el('worldToggle').onclick=()=>duo.active?exitDuo():pk.active?exitParkour():world.active?exitWorld():el('gameMenuDialog').showModal();
 el('closeWorldChat').onclick=()=>setWorldChat(false);
 el('worldInteract').onclick=()=>{interactWorld();if(!world.chatOpen)worldHost.focus()};el('worldReset').onclick=()=>{resetWorld();worldHost.focus()};
 const keyMap={arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d',w:'w',a:'a',s:'s',d:'d'};
@@ -1033,6 +1113,249 @@ parkourHost.addEventListener('pointermove',e=>{
  pk.player.yaw-=dx*.004;pk.player.pitch=clamp(pk.player.pitch-dy*.004,-1.12,.89);
 });
 for(const event of ['pointerup','pointercancel','lostpointercapture'])parkourHost.addEventListener(event,e=>{if(pk.drag?.id===e.pointerId)pk.drag=null});
+
+// PULSE DUO: original beat chart, shared VRM dance partner and game reactions.
+// The original soundtrack has measured 120 BPM kick accents at ~0.48, 0.98, ...
+const DUO_DURATION=32,DUO_BEAT=.5,DUO_PHASE=-.018,DUO_APPROACH=1.65;
+const laneSymbols=['←','↓','↑','→'];
+const duoWindows={easy:{perfect:.105,good:.185,miss:.245},normal:{perfect:.082,good:.150,miss:.213},hard:{perfect:.065,good:.120,miss:.175}};
+const duo={active:false,entering:false,scene:null,camera:null,anchor:null,proxy:null,playerRig:null,partnerRig:null,state:'idle',chart:[],stats:null,practice:false,difficulty:'normal',offset:0,startAt:0,raf:0,lastFrame:0,lastPlayerLane:2,lastPartnerLane:2,playerPulse:0,partnerPulse:0,flash:[0,0,0,0],flashType:['','','',''],reaction:'',roundId:0};
+const duoHost=el('duoHost'),duoView=el('duoView'),duoAudio=el('duoAudio');
+function duoReaction(text){if(duo.reaction!==text){duo.reaction=text;el('duoComment').textContent=text}}
+function duoStats(){return {score:0,combo:0,maxCombo:0,perfect:0,good:0,okay:0,miss:0,weighted:0,judged:0}}
+function rhythmChart(diff){
+ const out=[];let seed=95,previous=-1;const nextLane=()=>{seed=(seed*1664525+1013904223)>>>0;let lane=(seed>>>16)%4;if(lane===previous)lane=(lane+1+(seed>>>24)%3)%4;previous=lane;return lane};
+ for(let beat=4;beat<=61;beat++){
+  if(diff==='easy'&&beat%2!==0)continue;
+  out.push({time:beat*DUO_BEAT+DUO_PHASE,lane:nextLane(),judged:false,partner:false});
+  if(diff==='hard'&&beat%4!==3)out.push({time:(beat+.5)*DUO_BEAT+DUO_PHASE,lane:nextLane(),judged:false,partner:false});
+ }
+ return out
+}
+function duoTime(now=performance.now()){
+ if(duo.state==='finished')return DUO_DURATION;
+ if(duo.practice)return duo.state==='running'?duo.offset+Math.max(0,(now-duo.startAt)/1000):duo.offset;
+ return Number.isFinite(duoAudio.currentTime)?duoAudio.currentTime:0
+}
+function duoAccuracy(){return duo.stats?.judged?Math.round(duo.stats.weighted/duo.stats.judged*100):0}
+function duoHUD(){
+ const s=duo.stats||duoStats();el('duoScore').textContent=s.score.toLocaleString();el('duoCombo').textContent=s.combo;
+ el('duoSync').textContent=s.judged?duoAccuracy()+'%':'—';
+}
+function duoJudgeLabel(text,kind=''){const label=el('duoJudgement');label.textContent=text;label.className='duo-judgement '+kind}
+function makeDuoNotes(){
+ const list=el('duoNotes');list.replaceChildren();
+ for(const n of duo.chart){const item=document.createElement('div');item.className='duo-note l'+n.lane;item.textContent=laneSymbols[n.lane];item.style.left=(12.5+n.lane*25)+'%';item.hidden=true;list.appendChild(item);n.el=item}
+}
+function resetDuo(){
+ duo.roundId++;duoAudio.pause();try{duoAudio.currentTime=0}catch{}
+ duo.state='idle';duo.offset=0;duo.startAt=0;duo.stats=duoStats();duo.chart=[];duo.lastFrame=0;duo.playerPulse=0;duo.partnerPulse=0;duo.lastPlayerLane=2;duo.lastPartnerLane=2;duo.flash=[0,0,0,0];
+ el('duoNotes').replaceChildren();el('duoResult').hidden=true;el('duoStart').textContent='開始';el('duoStart').disabled=false;el('duoDifficulty').disabled=false;el('duoPractice').disabled=false;
+ el('duoBar').style.width='0%';el('duoTime').textContent='00:00 / 00:32';duoJudgeLabel('READY');duoReaction('準備好了嗎？跟我一起抓住節拍！');duoHUD()
+}
+async function startDuo(){
+ if(!duo.active||duo.state==='starting')return;
+ if(duo.state==='running'){pauseDuo();return;}
+ if(duo.state==='paused'){
+  const id=duo.roundId;duo.state='starting';el('duoStart').disabled=true;
+  try{if(duo.practice){duo.startAt=performance.now()}else await duoAudio.play();if(id!==duo.roundId)return;duo.state='running';el('duoStart').textContent='暫停';duoJudgeLabel('繼續');duoReaction('我們接著跳！')}
+  catch{if(id!==duo.roundId)return;duo.state='paused';duoReaction('無法繼續播放音樂，請重試。');}
+  finally{if(id===duo.roundId)el('duoStart').disabled=false}
+  return
+ }
+ resetDuo();const id=duo.roundId;duo.state='starting';duo.difficulty=el('duoDifficulty').value in duoWindows?el('duoDifficulty').value:'normal';duo.practice=el('duoPractice').checked;
+ duo.chart=rhythmChart(duo.difficulty);makeDuoNotes();
+ el('duoDifficulty').disabled=true;el('duoPractice').disabled=true;el('duoStart').disabled=true;duoAudio.volume=Number(el('duoVolume').value);
+ try{
+  if(duo.practice){duo.startAt=performance.now()}else await duoAudio.play();
+  if(id!==duo.roundId||!duo.active){duoAudio.pause();return}
+  duo.state='running';el('duoStart').textContent='暫停';duoJudgeLabel('跟著節拍');duoReaction('跟著箭頭，在判定線上按下對應方向！');
+ }catch{
+  if(id!==duo.roundId)return;
+  resetDuo();duoReaction('歌曲無法播放。請確認網路或勾選無聲練習。');duoJudgeLabel('音樂未載入','miss');
+ }finally{if(id===duo.roundId)el('duoStart').disabled=false}
+}
+function pauseDuo(){
+ if(duo.state!=='running')return;
+ duo.offset=duoTime();duoAudio.pause();duo.state='paused';el('duoStart').textContent='繼續';duoJudgeLabel('PAUSED');duoReaction('休息一下，準備好再繼續。')
+}
+function markDuo(n,quality){
+ if(n.judged)return;const s=duo.stats;n.judged=true;n.el.hidden=true;s.judged++;
+ if(quality==='miss'){s.miss++;s.combo=0;duoJudgeLabel('MISS','miss');duoReaction('沒關係，下一拍重新跟上我！')}
+ else{
+  s[quality]++;s.combo++;s.maxCombo=Math.max(s.maxCombo,s.combo);
+  const value={perfect:1,good:.72,okay:.4}[quality];s.weighted+=value;s.score+=Math.round(value*1000)+Math.min(s.combo,30)*8;
+  duo.lastPlayerLane=n.lane;duo.playerPulse=1;
+  duoJudgeLabel({perfect:'PERFECT',good:'GOOD',okay:'OK'}[quality],quality);
+  if(s.combo===10||s.combo%20===0)duoReaction(s.combo+' 連擊！我們的默契越來越好了！');
+  else if(s.combo===1)duoReaction('漂亮，跟上這個節奏！');
+ }
+ duo.flash[n.lane]=performance.now()+145;duo.flashType[n.lane]=quality==='miss'?'miss':'hit';duoHUD()
+}
+function hitDuo(lane,clock=duoTime()){
+ if(!duo.active||duo.state!=='running'||document.querySelector('dialog[open]'))return false;
+ const windows=duoWindows[duo.difficulty];let candidate=null,distance=Infinity;
+ for(const n of duo.chart){if(n.judged||n.lane!==lane)continue;const d=Math.abs(n.time-clock);if(d<distance){distance=d;candidate=n}}
+ if(!candidate||distance>windows.miss){duo.stats.combo=0;duoJudgeLabel('OFF BEAT','miss');duo.flash[lane]=performance.now()+120;duo.flashType[lane]='miss';duoHUD();return false}
+ markDuo(candidate,distance<=windows.perfect?'perfect':distance<=windows.good?'good':'okay');return true
+}
+function finishDuo(){
+ if(duo.state==='finished'||duo.state==='idle')return;
+ duoAudio.pause();for(const n of duo.chart){if(!n.judged)markDuo(n,'miss')}
+ duo.state='finished';const s=duo.stats,accuracy=duoAccuracy();
+ const rank=accuracy>=94?'S':accuracy>=84?'A':accuracy>=70?'B':accuracy>=50?'C':'D';
+ el('duoResultTitle').textContent=rank+' 級 · 舞曲完成！';
+ el('duoResultText').textContent=accuracy>=85?'太棒了！我們配合得很順，下一輪挑戰更快的節奏。':accuracy>=55?'這輪很有默契！下一輪試著專注判定線。':'一起再練習一輪吧，慢慢熟悉每個節拍。';
+ el('duoFinalScore').textContent=s.score.toLocaleString();el('duoFinalSync').textContent=accuracy+'%';el('duoFinalCombo').textContent=s.maxCombo;el('duoFinalPerfect').textContent=s.perfect;
+ el('duoResult').hidden=false;el('duoStart').textContent='再跳一次';el('duoDifficulty').disabled=false;el('duoPractice').disabled=false;duoJudgeLabel('FINISH');duoHUD()
+}
+function createDuoScene(){
+ if(duo.scene)return;
+ const T=lib.THREE,s=new T.Scene(),camera=new T.PerspectiveCamera(31,1,.05,30);camera.position.set(0,1.75,6.65);camera.lookAt(0,.96,0);
+ const mat=(color,emissive=0,intensity=0)=>new T.MeshStandardMaterial({color,emissive,emissiveIntensity:intensity,metalness:.27,roughness:.67});
+ const floor=mat(0x19243d),edge=mat(0x7189ce,0x6881ca,.65),purple=mat(0xbd80ef,0xa95fdf,.55),dark=mat(0x1a263f);
+ function mesh(g,m,x,y,z,p=s){const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
+ function box(w,h,d,m,x,y,z,p=s){return mesh(new T.BoxGeometry(w,h,d),m,x,y,z,p)}
+ s.add(new T.HemisphereLight(0xe1dfff,0x4b5882,2.2));const light=new T.DirectionalLight(0xf4eaff,2);light.position.set(2,4,6);s.add(light);
+ const rim=new T.DirectionalLight(0x9ea8ff,1.7);rim.position.set(-4,3,-4);s.add(rim);
+ box(6,.1,4.3,floor,0,-.07,0);box(6,.04,.07,edge,0,-.01,2.12);box(6,.04,.07,purple,0,-.01,-2.12);
+ for(const x of [-2.7,-1.35,0,1.35,2.7])box(.018,.015,4.1,edge,x,-.009,0);
+ for(let i=0;i<8;i++){const x=-3.35+i*.95;box(.07,2.7,.09,i%2?purple:edge,x,1.35,-2.05);box(.28,.09,.18,dark,x,2.73,-2.05)}
+ function robot(x,color,glow){
+  const root=new T.Group();root.position.set(x,0,0);s.add(root);
+  const bodyMat=mat(color),joint=mat(0x263349),face=mat(glow,glow,.9);
+  const hip=new T.Group();hip.position.set(0,.75,0);root.add(hip);
+  box(.38,.39,.23,bodyMat,0,.23,0,hip);
+  const head=new T.Group();head.position.set(0,.58,0);hip.add(head);box(.34,.30,.27,bodyMat,0,0,0,head);
+  box(.25,.085,.015,face,0,.03,.142,head);
+  const arms=[];
+  for(const sign of [-1,1]){
+   const arm=new T.Group();arm.position.set(sign*.25,.37,0);hip.add(arm);box(.13,.28,.15,bodyMat,0,-.13,0,arm);
+   const elbow=new T.Group();elbow.position.set(0,-.28,0);arm.add(elbow);box(.12,.25,.13,joint,0,-.12,0,elbow);box(.14,.07,.15,face,0,-.23,0,elbow);arms.push({arm,elbow,sign});
+  }
+  const legs=[];
+  for(const sign of [-1,1]){
+   const thigh=new T.Group();thigh.position.set(sign*.115,.02,0);hip.add(thigh);box(.15,.36,.16,bodyMat,0,-.17,0,thigh);
+   const knee=new T.Group();knee.position.set(0,-.35,0);thigh.add(knee);box(.13,.32,.14,joint,0,-.15,0,knee);box(.19,.1,.25,bodyMat,0,-.32,.05,knee);legs.push({thigh,knee,sign})
+  }
+  return {root,hip,head,arms,legs}
+ }
+ duo.playerRig=robot(-1.13,0x83a6d6,0x9be6fc);duo.partnerRig=robot(1.13,0xa68bd7,0xebe0ff);duo.proxy=duo.partnerRig.root;
+ duo.anchor=new T.Group();duo.anchor.position.set(1.13,0,0);s.add(duo.anchor);duo.avatarMount=new T.Group();duo.anchor.add(duo.avatarMount);
+ duo.scene=s;duo.camera=camera;
+}
+function placeDuoAvatar(){
+ if(!duo.scene)return;duo.proxy.visible=!vrm;if(!vrm)return;
+ const f=frameInfo,scale=1.68/Math.max(.1,f.fullHeight||f.span*2);
+ duo.avatarMount.scale.setScalar(scale);duo.avatarMount.position.set(-(f.centerX||0)*scale,-(f.minY||0)*scale,-(f.centerZ||0)*scale);duo.avatarMount.add(vrm.scene)
+}
+function animateRobot(rig,phase,lane,energy,pulse){
+ if(!rig)return;
+ const swing=Math.sin(phase),offbeat=Math.cos(phase),accent=energy*(.45+.55*pulse);
+ rig.hip.position.y=.75+.034*energy*Math.abs(swing);rig.hip.rotation.z=.09*energy*swing;rig.hip.rotation.y=.13*energy*Math.sin(phase/2);
+ rig.head.rotation.z=.09*energy*swing;rig.head.rotation.x=.08*energy*offbeat;
+ for(const a of rig.arms){a.arm.rotation.z=a.sign*(.25+accent*(.35+.32*Math.sin(phase+a.sign)));a.arm.rotation.x=.35*energy*Math.sin(phase+a.sign);a.elbow.rotation.x=-.20-accent*.85}
+ for(const l of rig.legs){const step=Math.max(0,Math.sin(phase+l.sign*Math.PI/2));l.thigh.rotation.x=.14*energy*step;l.thigh.rotation.z=l.sign*.06*energy;l.knee.rotation.x=-.26*energy*step}
+ if(lane===0||lane===3){const a=rig.arms[lane===0?0:1];a.arm.rotation.z=a.sign*(.42+1.1*pulse)}
+ if(lane===2)for(const a of rig.arms)a.arm.rotation.z=a.sign*(.7+1.0*pulse);
+ if(lane===1)rig.hip.position.y-=.09*pulse;
+}
+function animateDuoAvatar(phase,lane,energy,pulse,dt){
+ if(!vrm)return;
+ const sway=Math.sin(phase),beat=Math.cos(phase),accent=energy*(.6+.4*pulse);
+ pose('hips',.025*energy*beat,.08*energy*sway,.055*energy*sway);
+ const hip=bones.hips;if(hip?.restPos){hip.node.position.copy(hip.restPos);hip.node.position.y+=Math.min(.045,(frameInfo.fullHeight||1.7)*.025)*energy*Math.sin(phase*2)}
+ pose('spine',.04*energy*beat,.1*energy*sway,.06*energy*sway);
+ pose('chest',.05*energy*beat,.13*energy*sway,-.06*energy*sway);
+ pose('head',.08*energy*beat,.07*energy*sway,.07*energy*sway);
+ for(const side of ['left','right']){
+  const b=bones[side+'UpperArm'];if(!b?.armDir)continue;
+  const sign=side==='left'?1:-1;
+  const chosen=lane===2||lane===0&&b.side<0||lane===3&&b.side>0;
+  const lift=chosen?pulse:.25*pulse;
+  b.target.set(b.side*(.35+.26*energy+.26*lift),-.83+.42*energy+.85*lift,.13+.21*energy*(.5+.5*Math.sin(phase+sign))).normalize();
+  b.temp.setFromUnitVectors(b.armDir,b.target);b.node.quaternion.copy(b.rest).multiply(b.temp);
+  pose(side+'LowerArm',.1+accent*.22,-b.side*(.24+accent*.7),0);
+  const wave=Math.max(0,Math.sin(phase+sign*Math.PI/2));
+  pose(side+'UpperLeg',.12*energy*wave,0,b.side*.035);pose(side+'LowerLeg',-.24*energy*wave,0,0);
+ }
+ const m=vrm.expressionManager;setExpression(m,'happy',.12+.38*pulse);setExpression(m,'blink',Math.max(0,Math.sin(phase/8-.1))>.98 ? .7 : 0);
+ vrm.update(dt)
+}
+function renderDuo(now,dt,time){
+ if(!duo.scene||!renderer||!duoHost.clientWidth||!duoHost.clientHeight)return;
+ const playing=duo.state==='running',phase=(playing?time/.5:now/2900)*Math.PI*2,energy=playing?1:.2;
+ animateRobot(duo.playerRig,phase,duo.lastPlayerLane,energy,duo.playerPulse);
+ if(vrm&&vrm.scene.parent===duo.avatarMount){animateDuoAvatar(phase,duo.lastPartnerLane,energy,duo.partnerPulse,dt)}
+ else animateRobot(duo.partnerRig,phase+.5,duo.lastPartnerLane,energy,duo.partnerPulse);
+ renderer.render(duo.scene,duo.camera)
+}
+function updateDuo(now){
+ if(!duo.active)return;
+ duo.raf=requestAnimationFrame(updateDuo);
+ const dt=Math.min(.05,Math.max(0,(now-(duo.lastFrame||now))/1000));duo.lastFrame=now;
+ if(duo.state==='running'&&document.querySelector('dialog[open]'))pauseDuo();
+ const time=duoTime(now),playing=duo.state==='running';
+ if(playing){
+  const windows=duoWindows[duo.difficulty];
+  for(const n of duo.chart){
+   if(!n.partner&&time>=n.time){n.partner=true;duo.lastPartnerLane=n.lane;duo.partnerPulse=1}
+   if(n.judged)continue;
+   if(time>n.time+windows.miss){markDuo(n,'miss');continue}
+   const ratio=78+(time-n.time)/DUO_APPROACH*75;
+   n.el.hidden=ratio< -9||ratio>100;n.el.style.top=ratio+'%';
+  }
+  if(time>=DUO_DURATION-.025){finishDuo()}
+ }
+ const sec=Math.min(32,Math.floor(Math.max(0,time)));
+ el('duoTime').textContent='00:'+String(sec).padStart(2,'0')+' / 00:32';el('duoBar').style.width=Math.min(100,Math.max(0,time/DUO_DURATION*100))+'%';
+ for(let i=0;i<4;i++){const r=el('duoR'+i),active=now<duo.flash[i];r.classList.toggle('hit',active&&duo.flashType[i]==='hit');r.classList.toggle('miss',active&&duo.flashType[i]==='miss')}
+ duo.playerPulse=Math.max(0,duo.playerPulse-dt*2.8);duo.partnerPulse=Math.max(0,duo.partnerPulse-dt*2.8);
+ renderDuo(now,dt,time)
+}
+async function enterDuo(){
+ if(duo.active||duo.entering||world.active||pk.active||world.entering||pk.entering)return;
+ duo.entering=true;el('worldToggle').disabled=true;el('worldToggle').textContent='載入中…';
+ try{
+  try{await ensureScene();createDuoScene();}catch{duo.scene=null;duo.camera=null;}
+  cancelSpeech();duo.active=true;duoView.hidden=false;el('workspace').hidden=true;resetDuo();
+  el('duoFallback').hidden=!!duo.scene;
+  if(duo.scene&&renderer){duoHost.appendChild(renderer.domElement);placeDuoAvatar();resize();}
+  duo.raf=requestAnimationFrame(updateDuo);el('worldToggle').textContent='返回聊天';el('worldToggle').setAttribute('aria-pressed','true')
+ }finally{duo.entering=false;el('worldToggle').disabled=false}
+}
+function exitDuo(){
+ if(!duo.active)return;
+ duo.active=false;duo.roundId++;duoAudio.pause();cancelAnimationFrame(duo.raf);duo.raf=0;
+ if(vrm&&vrm.scene.parent===duo.avatarMount){
+  for(const b of Object.values(bones)){b.node.quaternion.copy(b.rest);if(b.restPos)b.node.position.copy(b.restPos)}
+  const exp=vrm.expressionManager;setExpression(exp,'happy',0);setExpression(exp,'blink',0);scene.add(vrm.scene);
+ }
+ if(renderer)host.appendChild(renderer.domElement);duoView.hidden=true;el('workspace').hidden=false;el('worldToggle').textContent='遊戲';el('worldToggle').setAttribute('aria-pressed','false');resize()
+}
+el('chooseDuo').onclick=()=>{el('gameMenuDialog').close();enterDuo()};
+el('duoStart').onclick=startDuo;el('duoAgain').onclick=()=>startDuo();
+el('duoExit').onclick=exitDuo;el('duoVolume').oninput=()=>{duoAudio.volume=Number(el('duoVolume').value)};
+el('duoAskAI').onclick=()=>{
+ const s=duo.stats;if(!s)return;
+ const prompt='我們剛玩完一局雙人節奏舞蹈。我的分數 '+s.score+'，默契值 '+duoAccuracy()+'%，最高連擊 '+s.maxCombo+'，完美判定 '+s.perfect+' 次、Good '+s.good+' 次、OK '+s.okay+' 次、漏拍 '+s.miss+' 次。請以我的 AI 舞伴口吻，用兩三句話給我自然的回饋和下一局建議。';
+ exitDuo();window.dispatchEvent(new CustomEvent('nightchat:danceResult',{detail:{text:prompt}}))
+};
+duoAudio.addEventListener('ended',()=>{if(duo.active&&duo.state==='running'&&!duo.practice)finishDuo()});
+duoAudio.addEventListener('error',()=>{if(duo.active&&duo.state==='running'&&!duo.practice){pauseDuo();duoReaction('歌曲載入中斷，可離開後使用無聲練習。')}});
+const duoKeys={arrowleft:0,arrowdown:1,arrowup:2,arrowright:3,a:0,s:1,w:2,d:3};
+window.addEventListener('keydown',e=>{
+ if(!duo.active||document.querySelector('dialog[open]'))return;
+ if(e.key==='Escape'){e.preventDefault();exitDuo();return}
+ if(e.repeat||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName||''))return;
+ const key=e.key.toLowerCase();if(Object.hasOwn(duoKeys,key)){e.preventDefault();hitDuo(duoKeys[key])}
+});
+for(const btn of document.querySelectorAll('[data-duo-lane]')){
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();hitDuo(Number(btn.dataset.duoLane))});
+ btn.addEventListener('click',e=>{if(e.detail===0)hitDuo(Number(btn.dataset.duoLane))});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&duo.active&&duo.state==='running')pauseDuo()});
+window.addEventListener('pagehide',()=>{duoAudio.pause()});
 
 </script>
 
