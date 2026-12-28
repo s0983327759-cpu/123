@@ -87,6 +87,34 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
 @media(max-width:760px){.world-toggle{font-size:11px;padding:7px 8px}.head-actions{gap:5px}.header-left{gap:7px}.role-button{font-size:11px;padding:7px 8px}.heading{max-width:23vw}.model{max-width:25vw;overflow:hidden;text-overflow:ellipsis}.status-text{display:none}.world-hud{top:10px;left:10px;right:10px}.hud-panel{padding:10px 11px;max-width:220px}.hud-panel b{font-size:13px}.hud-panel p{font-size:11px}.world-help{left:11px;right:11px;bottom:14px}.world-hint{display:none}.world-dpad{display:grid}.world-toast{bottom:117px;font-size:12px}.world-interact{min-width:85px;padding:11px 12px;font-size:13px}.world-chat{top:12%;bottom:9px;right:9px;width:calc(100% - 18px)}}
 @media(pointer:coarse){.world-dpad{display:grid}.world-hint{display:none}}
 
+/* SKYLINE RUN — a separate original 3D parkour mode */
+.game-menu{display:flex;flex-direction:column;gap:12px}
+.game-choice{width:100%;text-align:left;display:flex;align-items:center;gap:14px;border:1px solid #3a4867;background:#202a40;padding:15px;border-radius:13px}
+.game-choice .game-art{height:52px;width:52px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#47769b,#26365c);font-size:23px;border-radius:12px;color:#c3f0ff}
+.game-choice:nth-child(2) .game-art{background:linear-gradient(145deg,#6352a8,#362b62);color:#e5dcff}
+.game-choice b{display:block;font-size:15px}.game-choice small{display:block;color:#b6bfd2;font-size:12px;line-height:1.5;margin-top:5px}
+.parkour-view{position:relative;flex:1;min-height:0;isolation:isolate;overflow:hidden;background:#10172b}.parkour-view .world-host{touch-action:none}
+.pk-hud{position:absolute;top:16px;left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none;z-index:2}
+.pk-status{max-width:min(360px,72%);background:#121b2bdf;border:1px solid #647ea55e;border-radius:14px;padding:14px 16px;backdrop-filter:blur(7px);box-shadow:0 10px 35px #070d1a4d}
+.pk-kicker{font-size:11px;color:#9eacc3;letter-spacing:.12em;font-weight:700}.pk-title{font-size:20px;font-weight:800;letter-spacing:.06em;margin-top:3px;color:#dce9ff}
+.pk-time{font-size:26px;letter-spacing:.02em;font-variant-numeric:tabular-nums;font-weight:750;color:#eaeeff;margin-top:6px}.pk-info{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:12px;color:#b8c9e4;flex-wrap:wrap}
+.pk-progress{width:100%;height:6px;background:#374359;border-radius:5px;overflow:hidden}.pk-progress i{display:block;width:0%;height:100%;background:linear-gradient(90deg,#70b8f6,#83f1c7);transition:width .18s ease}.pk-message{margin-top:7px;color:#adbacf;font-size:11px;line-height:1.4}
+.pk-actions{display:flex;flex-direction:column;gap:7px;pointer-events:auto}.pk-actions button{font-size:12px;padding:9px 12px;background:#141d30dd;border-color:#50627f;white-space:nowrap}
+.pk-controls{position:absolute;bottom:18px;left:18px;right:18px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none;z-index:3}
+.pk-help{color:#c4d3e8;background:#101728df;border:1px solid #4a5c7d99;padding:10px 13px;font-size:12px;line-height:1.6;border-radius:11px;max-width:355px}
+.pk-move{display:none;grid-template-columns:repeat(3,47px);grid-template-rows:repeat(2,47px);gap:5px;pointer-events:auto}
+.pk-move button{background:#18243bdc;border-color:#637ba0;font-size:19px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.pk-move .up{grid-column:2}.pk-move .left{grid-row:2;grid-column:1}.pk-move .down{grid-row:2;grid-column:2}.pk-move .right{grid-row:2;grid-column:3}
+.pk-move button:active,.pk-touch button:active{background:#8fb9ee;color:#14233d}
+.pk-touch{display:none;gap:8px;flex-direction:column;align-items:flex-end;pointer-events:auto}
+.pk-touch button{font-weight:700;background:#263651e8;border-color:#758db6;min-height:42px;min-width:68px;touch-action:none;user-select:none;-webkit-user-select:none}.pk-touch .jump{background:#a9c7f5;color:#16233e;border-color:#d4e4ff;min-width:76px;min-height:66px;border-radius:22px;font-size:15px}.pk-touch button[aria-pressed="true"]{background:#81e6bf;color:#15302e}
+.pk-toast{position:absolute;z-index:3;bottom:90px;left:50%;transform:translateX(-50%);max-width:85%;width:max-content;padding:10px 14px;border-radius:10px;background:#172b41e6;border:1px solid #86c5e379;color:#e2f2ff;pointer-events:none;text-align:center;font-size:12px}.pk-toast:empty{display:none}
+.pk-finish{position:absolute;inset:0;background:#060b17b0;display:flex;align-items:center;justify-content:center;z-index:5;padding:15px;backdrop-filter:blur(5px)}
+.pk-finish-card{width:min(380px,100%);background:#172136;border:1px solid #7197bf;border-radius:22px;padding:25px;text-align:center;box-shadow:0 25px 70px #000a}
+.pk-finish-card h2{font-size:29px;margin:0 0 7px;color:#c7f5e9}.pk-finish-card p{font-size:13px;color:#a8bddb;margin:0 0 20px}.pk-result-row{display:flex;gap:10px;margin-bottom:18px}.pk-result{flex:1;border:1px solid #485c7e;border-radius:12px;padding:12px 6px}.pk-result span{font-size:11px;color:#9babc6;display:block}.pk-result strong{font-size:20px;color:#e1edff;margin-top:6px;display:block;font-variant-numeric:tabular-nums}.pk-finish-card button{width:100%;margin-top:8px}
+@media(max-width:760px),(pointer:coarse){.pk-move{display:grid}.pk-touch{display:flex}.pk-help{display:none}.pk-hud{top:10px;left:10px;right:10px}.pk-status{padding:10px 12px;max-width:70%}.pk-title{font-size:15px}.pk-time{font-size:21px;margin-top:4px}.pk-info{font-size:11px;gap:8px;margin:6px 0}.pk-kicker{font-size:9px}.pk-message{font-size:10px}.pk-actions button{font-size:11px;padding:8px 9px}.pk-controls{left:12px;right:12px;bottom:14px}.pk-toast{bottom:120px}.pk-finish-card{padding:22px}}
+@media(max-height:600px) and (pointer:coarse){.pk-move{grid-template-columns:repeat(3,39px);grid-template-rows:repeat(2,39px)}.pk-touch .jump{min-height:53px;min-width:62px}.pk-touch button{min-height:35px}.pk-status{padding:8px 10px}.pk-message{display:none}}
+
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js"}}
@@ -105,7 +133,7 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
   <main class="main">
     <header>
       <div class="header-left"><button class="icon-button menu-button" id="menu" aria-label="開啟對話記錄" aria-expanded="false">☰</button><div style="min-width:0"><div class="heading" id="chatTitle">新對話</div><div class="model" id="modelLabel">Gemini 3.1 Flash-Lite</div></div></div>
-      <div class="head-actions"><div id="status" class="status" data-state="offline" role="status"><span class="lamp" aria-hidden="true"></span><span class="status-text" id="statusText">未連線</span></div><button id="worldToggle" class="world-toggle" type="button" aria-pressed="false">3D 世界</button><button class="role-button" id="avatarSettings" type="button" aria-label="角色設定" title="角色與語音設定">角色</button><button class="icon-button" id="settings" aria-label="API 設定" title="API 設定">⚙</button></div>
+      <div class="head-actions"><div id="status" class="status" data-state="offline" role="status"><span class="lamp" aria-hidden="true"></span><span class="status-text" id="statusText">未連線</span></div><button id="worldToggle" class="world-toggle" type="button" aria-pressed="false">遊戲</button><button class="role-button" id="avatarSettings" type="button" aria-label="角色設定" title="角色與語音設定">角色</button><button class="icon-button" id="settings" aria-label="API 設定" title="API 設定">⚙</button></div>
     </header>
     <div class="workspace" id="workspace"><section class="conversation" aria-label="聊天區">
     <div class="viewport" id="viewport">
@@ -151,9 +179,40 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
   </div>
   <div class="world-chat" id="worldChat" hidden><div class="world-chat-head"><b>與 AI 助理對話</b><button id="closeWorldChat" type="button">返回探索</button></div><div id="worldChatContent" class="world-chat-content"></div></div>
 </section>
+<section id="parkourView" class="parkour-view" hidden aria-label="Skyline Run 3D 跑酷">
+  <div id="parkourHost" class="world-host" tabindex="0" aria-label="跑酷遊戲場景；拖曳轉動視角"></div>
+  <div class="world-crosshair" aria-hidden="true"></div>
+  <div class="pk-hud">
+    <div class="pk-status">
+      <div class="pk-kicker">3D PARKOUR</div><div class="pk-title">SKYLINE RUN</div>
+      <div id="pkTime" class="pk-time">00:00.00</div>
+      <div class="pk-info"><span>路線 <b id="pkProgress">0 / 12</b></span><span>失誤 <b id="pkFalls">0</b></span><span>檢查點 <b id="pkCheckpoint">起點</b></span></div>
+      <div class="pk-progress" role="progressbar" aria-label="跑酷進度" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="pkProgressBar"><i id="pkBar"></i></div>
+      <div class="pk-message" id="pkMessage">跨過懸空平台，到達金色終點。</div>
+    </div>
+    <div class="pk-actions"><button type="button" id="pkRespawn">重生</button><button type="button" id="pkRestart">重新開始</button></div>
+  </div>
+  <div id="pkToast" class="pk-toast" role="status"></div>
+  <div class="pk-controls">
+    <div class="pk-help">WASD / 方向鍵 移動 · 拖曳 轉視角<br>Space 跳躍 · Shift 疾跑 · R 重新開始</div>
+    <div class="pk-move" aria-label="跑酷移動控制"><button class="up" data-pk-move="w" aria-label="向前" type="button">↑</button><button class="left" data-pk-move="a" aria-label="向左" type="button">←</button><button class="down" data-pk-move="s" aria-label="向後" type="button">↓</button><button class="right" data-pk-move="d" aria-label="向右" type="button">→</button></div>
+    <div class="pk-touch"><button type="button" id="pkSprint" aria-pressed="false">疾跑</button><button type="button" class="jump" id="pkJump">跳躍</button></div>
+  </div>
+  <div class="pk-finish" id="pkFinish" hidden>
+    <div class="pk-finish-card"><h2>通關成功！</h2><p>你已穿越 Skyline Run 的全部平台。</p><div class="pk-result-row"><div class="pk-result"><span>完成時間</span><strong id="pkFinalTime">00:00.00</strong></div><div class="pk-result"><span>最佳紀錄</span><strong id="pkBestTime">00:00.00</strong></div></div><button type="button" class="primary" id="pkPlayAgain">再挑戰一次</button><button type="button" id="pkExit">返回聊天</button></div>
+  </div>
+</section>
 
   </main>
 </div>
+<dialog id="gameMenuDialog" aria-labelledby="gameMenuTitle">
+  <div class="dialog-top"><h2 id="gameMenuTitle">選擇遊戲</h2><button class="icon-button" id="closeGameMenu" type="button" aria-label="關閉遊戲選單">×</button></div>
+  <div class="game-menu">
+    <button type="button" id="chooseParkour" class="game-choice"><span class="game-art" aria-hidden="true">⤴</span><span><b>Skyline Run · 3D 跑酷</b><small>跳躍、疾跑，越過高空平台並挑戰最短通關時間。</small></span></button>
+    <button type="button" id="chooseExploration" class="game-choice"><span class="game-art" aria-hidden="true">✦</span><span><b>Night Station · 3D 探索</b><small>探索科幻休息站、收集碎片，與 VRoid AI 助理聊天。</small></span></button>
+  </div>
+</dialog>
+
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
   <div class="dialog-top"><h2 id="settingsTitle">API 連線設定</h2><button class="icon-button" id="closeSettings" aria-label="關閉設定">×</button></div>
   <form id="settingsForm">
@@ -387,7 +446,7 @@ el('stopVoice').onclick=()=>{cancelSpeech();note('已停止朗讀。')};
 el('autoSpeak').onchange=()=>{if(!el('autoSpeak').checked){cancelSpeech();note('已關閉自動朗讀。')}else{note('已開啟自動朗讀。')}};
 window.addEventListener('nightchat:reply',event=>{
  lastReply=String(event.detail?.text||'');setVoiceButtons();
- if((vrm||world.active)&&el('autoSpeak').checked&&lastReply)startSpeech(lastReply);
+ if(!pk.active&&(vrm||world.active)&&el('autoSpeak').checked&&lastReply)startSpeech(lastReply);
 });
 window.addEventListener('nightchat:send',()=>cancelSpeech());
 window.addEventListener('nightchat:switch',event=>{cancelSpeech();lastReply=String(event.detail?.text||'');setVoiceButtons()});
@@ -424,11 +483,12 @@ async function createScene(){
  const rim=new THREE.DirectionalLight(0x99b0ff,1.2);rim.position.set(-2,1,-1);scene.add(rim);
  renderer=candidate;host.appendChild(renderer.domElement);
  renderer.domElement.addEventListener('webglcontextlost',event=>{event.preventDefault();note('3D 顯示暫時中斷，請重新整理網頁再試。','error')});
- observer=new ResizeObserver(resize);observer.observe(host);observer.observe(worldHost);resize();requestAnimationFrame(animate);
+ observer=new ResizeObserver(resize);observer.observe(host);observer.observe(worldHost);observer.observe(parkourHost);resize();requestAnimationFrame(animate);
 }
 function resize(){
- if(!renderer||!camera)return;const surface=world.active?worldHost:host,width=surface.clientWidth,height=surface.clientHeight;if(!width||!height)return;
+ if(!renderer||!camera)return;const surface=pk.active?parkourHost:world.active?worldHost:host,width=surface.clientWidth,height=surface.clientHeight;if(!width||!height)return;
  renderer.setSize(width,height,false);
+ if(pk.active&&pk.camera){pk.camera.aspect=width/height;pk.camera.updateProjectionMatrix();return;}
  if(world.active&&world.camera){world.camera.aspect=width/height;world.camera.updateProjectionMatrix();return;}
  if(!frameInfo)return;
  const aspect=width/height;
@@ -477,8 +537,9 @@ function setExpression(manager,name,value){if(manager?.getValue(name)!==null&&ma
 function animate(now){
  requestAnimationFrame(animate);
  const dt=Math.min(.05,Math.max(0,(now-(lastTime||now))/1000));lastTime=now;
- const surface=world.active?worldHost:host;
+ const surface=pk.active?parkourHost:world.active?worldHost:host;
  if(!renderer||!surface.clientWidth||!surface.clientHeight||document.hidden)return;
+ if(pk.active){updateParkour(now,dt);renderer.render(pk.scene,pk.camera);return;}
  if(world.active)updateWorld(now,dt);
  if(vrm){
  const t=now/1000,active=speaking?1:0,breath=Math.sin(t*1.7),talk=Math.sin(t*3.1+gestureSeed),sway=Math.sin(t*.8);
@@ -698,7 +759,7 @@ async function enterWorld(){
   worldToast('拖曳視角，靠近發光物件或 AI 助理互動。');
  }catch{
   if(world.active)exitWorld();
-  el('notice').textContent='無法開啟 3D 世界，請確認網路連線與瀏覽器的 WebGL 支援。';el('worldToggle').textContent='3D 世界';
+  el('notice').textContent='無法開啟 3D 世界，請確認網路連線與瀏覽器的 WebGL 支援。';el('worldToggle').textContent='遊戲';
  }finally{world.entering=false;el('worldToggle').disabled=false}
 }
 function exitWorld(){
@@ -706,10 +767,10 @@ function exitWorld(){
  setWorldChat(false);world.keys.clear();world.active=false;world.drag=null;
  if(vrm)scene.add(vrm.scene);
  host.appendChild(renderer.domElement);el('workspace').insertBefore(conversation,el('avatarPanel'));
- el('workspace').hidden=false;worldView.hidden=true;el('worldToggle').textContent='3D 世界';el('worldToggle').setAttribute('aria-pressed','false');
+ el('workspace').hidden=false;worldView.hidden=true;el('worldToggle').textContent='遊戲';el('worldToggle').setAttribute('aria-pressed','false');
  resize();requestAnimationFrame(()=>{el('viewport').scrollTop=el('viewport').scrollHeight})
 }
-el('worldToggle').onclick=()=>world.active?exitWorld():enterWorld();
+el('worldToggle').onclick=()=>pk.active?exitParkour():world.active?exitWorld():el('gameMenuDialog').showModal();
 el('closeWorldChat').onclick=()=>setWorldChat(false);
 el('worldInteract').onclick=()=>{interactWorld();if(!world.chatOpen)worldHost.focus()};el('worldReset').onclick=()=>{resetWorld();worldHost.focus()};
 const keyMap={arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d',w:'w',a:'a',s:'s',d:'d'};
@@ -736,6 +797,242 @@ worldHost.addEventListener('pointermove',event=>{
  world.player.yaw-=dx*.004;world.player.pitch=clamp(world.player.pitch-dy*.004,-.68,.68);
 });
 for(const type of ['pointerup','pointercancel','lostpointercapture'])worldHost.addEventListener(type,event=>{if(world.drag?.id===event.pointerId)world.drag=null});
+
+// SKYLINE RUN: original first-person rooftop platform challenge.
+const course=[
+ {x:0,z:4,w:5.4,d:7,top:0,kind:'start'},
+ {x:0,z:-3.6,w:3.9,d:4.2,top:.15},
+ {x:-2.5,z:-9.1,w:3.8,d:4.1,top:.4},
+ {x:-.7,z:-14.8,w:3.4,d:3.8,top:.75},
+ {x:1.5,z:-20.3,w:5.1,d:5,top:.85,kind:'checkpoint'},
+ {x:2.1,z:-26.5,w:3.8,d:3.7,top:1.1,motion:1.15},
+ {x:-1.4,z:-32.3,w:3.7,d:4,top:1.5},
+ {x:-3,z:-38.1,w:3.7,d:4,top:1.85},
+ {x:0,z:-44.1,w:5.2,d:5.2,top:2,kind:'checkpoint'},
+ {x:3.5,z:-50.4,w:3.8,d:3.8,top:2.3},
+ {x:.6,z:-56,w:3.6,d:3.7,top:2.25,motion:1.3},
+ {x:-2.4,z:-61.6,w:3.6,d:3.7,top:2.65},
+ {x:0,z:-67.5,w:5.4,d:6.1,top:3,kind:'finish'}
+];
+const pk={active:false,entering:false,scene:null,camera:null,platforms:[],player:null,keys:new Set(),drag:null,sprint:false,elapsed:0,started:false,complete:false,falls:0,progress:0,checkpoint:0,best:null,clock:0,toastTimer:0};
+const parkourHost=el('parkourHost'),parkourView=el('parkourView');
+const PK_RADIUS=.24,PK_GRAVITY=18,PK_JUMP=8.2,PK_WALK=5.7,PK_SPRINT=8.0;
+function pkTime(seconds){const n=Math.max(0,Math.floor(seconds*100));return String(Math.floor(n/6000)).padStart(2,'0')+':'+String(Math.floor(n/100)%60).padStart(2,'0')+'.'+String(n%100).padStart(2,'0')}
+function pkToast(text){clearTimeout(pk.toastTimer);el('pkToast').textContent=text;if(text)pk.toastTimer=setTimeout(()=>{el('pkToast').textContent=''},2500)}
+function pkHud(){
+ el('pkTime').textContent=pkTime(pk.elapsed);
+ el('pkFalls').textContent=String(pk.falls);el('pkProgress').textContent=pk.progress+' / '+(course.length-1);
+ el('pkCheckpoint').textContent=pk.checkpoint===0?'起點':String(pk.checkpoint/4);
+ el('pkBar').style.width=(pk.progress/(course.length-1)*100)+'%';
+ el('pkProgressBar').setAttribute('aria-valuenow',String(pk.progress));
+}
+function createParkour(){
+ if(pk.scene)return;
+ const T=lib.THREE,s=new T.Scene();s.background=new T.Color(0x151e37);s.fog=new T.Fog(0x151e37,27,96);
+ const camera=new T.PerspectiveCamera(72,1,.05,150);camera.rotation.order='YXZ';
+ const material=(color,emissive=0,intensity=0,metalness=.18)=>new T.MeshStandardMaterial({color,emissive,emissiveIntensity:intensity,metalness,roughness:.72});
+ const body=material(0x283958),surface=material(0x53627e),blue=material(0x70c9f2,0x489bc5,.9),green=material(0x82f0bb,0x38c593,1.0),gold=material(0xffd583,0xe3a84c,1),orange=material(0xfaac6b,0xfa8f42,.85),matDark=material(0x16243e);
+ function mesh(geo,mat,x,y,z,parent=s){const m=new T.Mesh(geo,mat);m.position.set(x,y,z);parent.add(m);return m}
+ const box=(w,h,d,mat,x,y,z,parent=s)=>mesh(new T.BoxGeometry(w,h,d),mat,x,y,z,parent);
+ function label(main,sub,x,y,z,parent=s,scale=1){
+  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=160;const c=canvas.getContext('2d');
+  c.fillStyle='#17263d';c.fillRect(0,0,512,160);c.strokeStyle='#81bbdb';c.lineWidth=4;c.strokeRect(4,4,504,152);
+  c.font='bold 42px system-ui,sans-serif';c.fillStyle='#d5edff';c.textAlign='center';c.fillText(main,256,60);
+  c.font='26px system-ui,sans-serif';c.fillStyle='#9fbcd4';c.fillText(sub,256,111);
+  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
+  const sprite=new T.Sprite(new T.SpriteMaterial({map:texture,transparent:true,depthTest:true}));sprite.position.set(x,y,z);sprite.scale.set(3.1*scale,.96*scale,1);parent.add(sprite);return sprite
+ }
+ s.add(new T.HemisphereLight(0xcde1ff,0x263454,2.1));
+ const sun=new T.DirectionalLight(0xe8efff,2.4);sun.position.set(5,8,9);s.add(sun);
+ const light=new T.DirectionalLight(0x94bcff,1.2);light.position.set(-12,6,-15);s.add(light);
+ // Low-poly background city, deliberately kept beneath the route and out of the collision volume.
+ const buildingMats=[material(0x18243a),material(0x20304b),material(0x24314c),material(0x2b3b57)];
+ const windowMat=material(0x7398c1,0x426d9f,.7);
+ let seed=874;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ for(const side of [-1,1]){
+  for(let i=0;i<15;i++){
+   const x=side*(11+rand()*12),z=6-i*6.7+(rand()-.5)*3,w=3+rand()*4,d=3+rand()*3,h=5+rand()*12,top=-3.5-rand()*5;
+   box(w,h,d,buildingMats[i%buildingMats.length],x,top-h/2,z);
+   box(w+.15,.16,d+.15,matDark,x,top+.08,z);
+   for(let level=0;level<4;level++){const yy=top-.9-level*1.2;if(yy<top-h+.4)break;for(let j=0;j<2;j++){box(.45,.36,.035,windowMat,x+(j-.5)*w*.45,yy,z+d/2+.02)}}
+  }
+ }
+ const cloudMat=new T.MeshBasicMaterial({color:0x253452,transparent:true,opacity:.45,depthWrite:false});
+ for(let i=0;i<7;i++){const cloud=mesh(new T.PlaneGeometry(20+rand()*20,4+rand()*4),cloudMat,(rand()-.5)*32,-9-rand()*2,5-i*14);cloud.rotation.x=-Math.PI/2}
+ pk.platforms=course.map((spec,index)=>{
+  const edge=spec.kind==='finish'?gold:spec.kind==='checkpoint'?green:spec.motion?orange:blue;
+  const group=new T.Group();group.position.set(spec.x,spec.top,spec.z);s.add(group);
+  box(spec.w,.43,spec.d,body,0,-.215,0,group);
+  box(spec.w-.16,.07,spec.d-.16,surface,0,-.035,0,group);
+  // Emissive strips lie on the edge, making the landing area legible from a distance.
+  box(spec.w,.025,.085,edge,0,.013,spec.d/2-.045,group);
+  box(spec.w,.025,.085,edge,0,.013,-spec.d/2+.045,group);
+  box(.085,.025,spec.d,edge,-spec.w/2+.045,.013,0,group);
+  box(.085,.025,spec.d,edge,spec.w/2-.045,.013,0,group);
+  for(const xx of [-spec.w*.24,spec.w*.24])box(.17,.2,spec.d*.52,matDark,xx,-.51,0,group);
+  if(index<course.length-1){
+   const n=course[index+1],angle=Math.atan2(-(n.x-spec.x),-(n.z-spec.z)),arrow=new T.Group();arrow.rotation.y=angle;arrow.position.set(0,.028,-spec.d*.04);group.add(arrow);
+   box(.13,.025,.72,edge,0,0,.1,arrow);
+   const left=box(.13,.025,.42,edge,-.14,0,-.25,arrow);left.rotation.y=-Math.PI/4;
+   const right=box(.13,.025,.42,edge,.14,0,-.25,arrow);right.rotation.y=Math.PI/4;
+  }
+  if(spec.kind==='start')label('SKYLINE RUN','起點 · 往前開始',0,1.55,-spec.d/2+.35,group,.9);
+  if(spec.kind==='checkpoint'){
+   box(.13,1.4,.13,edge,-spec.w/2+.24,.7,-spec.d/2+.25,group);box(.13,1.4,.13,edge,spec.w/2-.24,.7,-spec.d/2+.25,group);
+   label('CHECKPOINT '+index/4,'落地即儲存重生點',0,1.55,-spec.d/2+.35,group,.85);
+  }
+  if(spec.motion)label('移動平台','抓準時機跳躍',0,1.2,-spec.d/2+.27,group,.7);
+  if(spec.kind==='finish'){
+   box(.24,2.7,.25,edge,-spec.w/2+.30,1.35,-spec.d/2+.6,group);box(.24,2.7,.25,edge,spec.w/2-.30,1.35,-spec.d/2+.6,group);
+   box(spec.w-.37,.30,.26,edge,0,2.65,-spec.d/2+.6,group);
+   label('FINISH','最後一站',0,2.05,-spec.d/2+.65,group,1.0);
+  }
+  return {...spec,baseX:spec.x,index,group,lastX:spec.x};
+ });
+ pk.scene=s;pk.camera=camera;
+ resetParkour(false);
+}
+function pkSpawn(index=pk.checkpoint){
+ const platform=pk.platforms[index],next=pk.platforms[Math.min(index+1,pk.platforms.length-1)];
+ const yaw=Math.atan2(-(next.x-platform.x),-(next.z-platform.z));
+ pk.player={x:platform.x,z:platform.z+Math.min(.65,platform.d/4),y:platform.top,vy:0,vx:0,vz:0,yaw,pitch:-.13,grounded:true,support:index,coyote:.115,jumpBuffer:0};
+ pk.keys.clear();pk.drag=null;
+}
+function resetParkour(announce=true){
+ pk.elapsed=0;pk.started=false;pk.complete=false;pk.falls=0;pk.progress=0;pk.checkpoint=0;pk.clock=0;pk.sprint=false;
+ for(const p of pk.platforms){p.x=p.baseX;p.lastX=p.baseX;p.group.position.x=p.baseX}
+ el('pkSprint').setAttribute('aria-pressed','false');el('pkFinish').hidden=true;el('pkMessage').textContent='跨過懸空平台，到達金色終點。';
+ pkSpawn(0);pkHud();if(announce)pkToast('重新開始，移動後即開始計時。');
+}
+function pkRespawn(manual=false){
+ if(!pk.player||pk.complete)return;
+ pk.falls++;pkSpawn();pkHud();pkToast(manual?'已返回檢查點。':'跌落！已從檢查點重生。');
+}
+function pkJump(){
+ if(pk.active&&!pk.complete&&pk.player&&!document.querySelector('dialog[open]')){pk.player.jumpBuffer=.14;pk.started=true;}
+}
+function pkOverlap(p,x,z){
+ return Math.abs(x-p.x)<=p.w/2+PK_RADIUS*.50&&Math.abs(z-p.z)<=p.d/2+PK_RADIUS*.50;
+}
+function pkLanding(index){
+ const p=pk.player,landing=pk.platforms[index];p.y=landing.top;p.vy=0;p.grounded=true;p.support=index;p.coyote=.115;
+ if(index>pk.progress){pk.progress=index;pkHud()}
+ if(landing.kind==='checkpoint'&&index>pk.checkpoint){pk.checkpoint=index;pkHud();pkToast('檢查點已啟用！');el('pkMessage').textContent='已儲存檢查點，繼續往前。'}
+ if(landing.kind==='finish'){
+  pk.complete=true;pk.keys.clear();pk.sprint=false;pk.best=pk.best===null?pk.elapsed:Math.min(pk.best,pk.elapsed);
+  el('pkFinalTime').textContent=pkTime(pk.elapsed);el('pkBestTime').textContent=pkTime(pk.best);el('pkFinish').hidden=false;
+  el('pkMessage').textContent='通關成功！';pkHud();
+ }
+}
+function pkPhysics(dt,input){
+ const p=pk.player;
+ // Moving decks carry a player who is standing on them.
+ for(const platform of pk.platforms){
+  platform.lastX=platform.x;
+  if(platform.motion){platform.x=platform.baseX+platform.motion*Math.sin(pk.clock*1.35+platform.index);platform.group.position.x=platform.x;}
+ }
+ if(p.grounded&&p.support!==null){const support=pk.platforms[p.support];p.x+=support.x-support.lastX;}
+ let f=input.forward,r=input.right,norm=Math.hypot(f,r)||1;
+ const speed=input.sprint?PK_SPRINT:PK_WALK;f=f/norm*speed;r=r/norm*speed;
+ const wantX=-Math.sin(p.yaw)*f+Math.cos(p.yaw)*r,wantZ=-Math.cos(p.yaw)*f-Math.sin(p.yaw)*r;
+ const accel=p.grounded?18:9.5,blend=Math.min(1,dt*accel);
+ p.vx+=(wantX-p.vx)*blend;p.vz+=(wantZ-p.vz)*blend;
+ if(p.jumpBuffer>0&&(p.grounded||p.coyote>0)){
+  p.vy=PK_JUMP;p.grounded=false;p.support=null;p.coyote=0;p.jumpBuffer=0;
+ }
+ p.jumpBuffer=Math.max(0,p.jumpBuffer-dt);
+ const prevY=p.y;p.x+=p.vx*dt;p.z+=p.vz*dt;
+ if(p.grounded){
+  const support=pk.platforms[p.support];
+  if(support&&pkOverlap(support,p.x,p.z)){p.y=support.top;p.vy=0;p.coyote=.115}
+  else {p.grounded=false;p.support=null;p.vy=0;p.coyote=.115;}
+ }
+ if(!p.grounded){
+  p.coyote=Math.max(0,p.coyote-dt);
+  p.vy-=PK_GRAVITY*dt;p.y+=p.vy*dt;
+  if(p.vy<=0){
+   let landing=null;
+   for(const platform of pk.platforms){if(prevY>=platform.top-.015&&p.y<=platform.top&&pkOverlap(platform,p.x,p.z)&&(!landing||platform.top>landing.top))landing=platform;}
+   if(landing)pkLanding(landing.index);
+  }
+ }
+ if(p.y<-10||Math.abs(p.x)>70||p.z>30||p.z<-95)pkRespawn();
+}
+function updateParkour(now,dt){
+ if(!pk.player||!pk.camera)return;
+ const p=pk.player,paused=!!document.querySelector('dialog[open]');
+ const playable=!pk.complete&&!paused;
+ let f=0,r=0;
+ if(playable){
+  f=(pk.keys.has('w')?1:0)-(pk.keys.has('s')?1:0);
+  r=(pk.keys.has('d')?1:0)-(pk.keys.has('a')?1:0);
+  if(f||r||p.jumpBuffer>0)pk.started=true;
+  if(pk.started)pk.elapsed+=dt;
+  const steps=Math.max(1,Math.ceil(dt/.012)),step=dt/steps;
+  for(let i=0;i<steps&&!pk.complete;i++){pk.clock+=step;pkPhysics(step,{forward:f,right:r,sprint:pk.sprint||pk.keys.has('shift')})}
+ }
+ const current=pk.player;
+ const walk=Math.min(1,Math.hypot(current.vx,current.vz)/PK_WALK);
+ const bob=current.grounded&&playable?Math.sin(pk.clock*12)*.025*walk:0;
+ pk.camera.position.set(current.x,current.y+1.53+bob,current.z);pk.camera.rotation.set(current.pitch,current.yaw,0,'YXZ');
+ if(pk.started&&!pk.complete)el('pkTime').textContent=pkTime(pk.elapsed);
+}
+async function enterParkour(){
+ if(pk.active||pk.entering||world.active||world.entering)return;
+ pk.entering=true;el('worldToggle').disabled=true;el('worldToggle').textContent='載入中…';
+ try{
+  await ensureScene();
+  try{createParkour()}catch(error){pk.scene=null;pk.camera=null;pk.platforms=[];throw error}
+  cancelSpeech();pk.active=true;parkourView.hidden=false;el('workspace').hidden=true;
+  parkourHost.appendChild(renderer.domElement);resize();parkourHost.focus();el('worldToggle').textContent='返回聊天';el('worldToggle').setAttribute('aria-pressed','true');
+  pkToast('前進後開始計時，跳向發光平台！');
+ }catch{
+  if(pk.active)exitParkour();
+  el('notice').textContent='無法開啟 3D 跑酷，請確認網路連線與瀏覽器支援 WebGL。';el('worldToggle').textContent='遊戲';
+ }finally{pk.entering=false;el('worldToggle').disabled=false}
+}
+function exitParkour(){
+ if(!pk.active)return;
+ pk.active=false;pk.keys.clear();pk.drag=null;pk.sprint=false;el('pkSprint').setAttribute('aria-pressed','false');
+ host.appendChild(renderer.domElement);el('workspace').hidden=false;parkourView.hidden=true;
+ el('worldToggle').textContent='遊戲';el('worldToggle').setAttribute('aria-pressed','false');resize();
+}
+el('closeGameMenu').onclick=()=>el('gameMenuDialog').close();
+el('chooseParkour').onclick=()=>{el('gameMenuDialog').close();enterParkour()};
+el('chooseExploration').onclick=()=>{el('gameMenuDialog').close();enterWorld()};
+el('pkRespawn').onclick=()=>{pkRespawn(true);parkourHost.focus()};
+el('pkRestart').onclick=()=>{resetParkour();parkourHost.focus()};
+el('pkPlayAgain').onclick=()=>{resetParkour();parkourHost.focus()};
+el('pkExit').onclick=exitParkour;
+el('pkJump').addEventListener('pointerdown',event=>{event.preventDefault();pkJump()});
+el('pkSprint').onclick=()=>{pk.sprint=!pk.sprint;el('pkSprint').setAttribute('aria-pressed',String(pk.sprint))};
+const pkKeyMap={w:'w',a:'a',s:'s',d:'d',arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d',shift:'shift'};
+window.addEventListener('keydown',event=>{
+ if(!pk.active||document.querySelector('dialog[open]'))return;
+ if(event.key==='Escape'){event.preventDefault();exitParkour();return}
+ if(pk.complete||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName||''))return;
+ const key=event.key.toLowerCase();
+ if(pkKeyMap[key]){event.preventDefault();pk.keys.add(pkKeyMap[key]);}
+ else if((event.code==='Space'||key===' ')&&!event.repeat){event.preventDefault();pkJump();}
+ else if(key==='r'&&!event.repeat){event.preventDefault();resetParkour();}
+});
+window.addEventListener('keyup',event=>{const k=pkKeyMap[event.key.toLowerCase()];if(k)pk.keys.delete(k)});
+window.addEventListener('blur',()=>{pk.keys.clear();pk.drag=null});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pk.keys.clear();pk.drag=null}});
+for(const btn of document.querySelectorAll('[data-pk-move]')){
+ const stop=e=>{pk.keys.delete(btn.dataset.pkMove);e.preventDefault()};
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);pk.keys.add(btn.dataset.pkMove)});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(event,stop);
+}
+parkourHost.addEventListener('pointerdown',e=>{
+ if(!pk.active||pk.complete||e.button!==0)return;e.preventDefault();parkourHost.focus();parkourHost.setPointerCapture(e.pointerId);pk.drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+});
+parkourHost.addEventListener('pointermove',e=>{
+ if(!pk.drag||pk.drag.id!==e.pointerId)return;
+ const dx=e.clientX-pk.drag.x,dy=e.clientY-pk.drag.y;pk.drag.x=e.clientX;pk.drag.y=e.clientY;
+ pk.player.yaw-=dx*.004;pk.player.pitch=clamp(pk.player.pitch-dy*.004,-1.12,.89);
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])parkourHost.addEventListener(event,e=>{if(pk.drag?.id===e.pointerId)pk.drag=null});
 
 </script>
 
