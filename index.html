@@ -25,22 +25,42 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
 @media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;top:0;bottom:0;left:0;width:min(290px,84vw);transform:translateX(-101%);transition:transform .22s}.app.sidebar-open .sidebar{transform:translateX(0)}.app.sidebar-open .overlay{display:block;position:fixed;inset:0;background:#0008;z-index:9;border:0;border-radius:0;width:100%;height:100%}.menu-button{display:grid}header{height:65px;padding:0 13px;gap:8px}.head-actions{gap:7px}.status{font-size:11px}.heading{max-width:38vw}.model{font-size:11px}.welcome{padding:22px 21px 30px}.welcome h1{font-size:32px}.welcome p{font-size:14px}.feed{padding:25px 17px;gap:23px}.composer-area{padding:8px 12px max(12px,env(safe-area-inset-bottom))}.composer-hint{font-size:11px}.prompts{gap:9px}.prompt{padding:13px;min-height:77px}.prompt small{font-size:11px}.message{gap:9px}.message-text{font-size:14px}.emblem{margin-bottom:20px}}
 @media(max-width:380px){.status-text{display:none}.heading{max-width:44vw}.prompts{grid-template-columns:1fr}.welcome{padding-top:15px}.welcome h1{font-size:27px}.prompt{min-height:58px}.prompt small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* VRM assistant workspace */
-.workspace{flex:1;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,30vw,390px)}
-.conversation{min-height:0;min-width:0;display:flex;flex-direction:column}
-.avatar-panel{min-width:0;min-height:0;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--line);background:#10131ad9;padding:19px 18px;overflow:auto}
-.avatar-heading{display:flex;align-items:center;gap:10px;justify-content:space-between}.avatar-heading h2{margin:0;font-size:15px;letter-spacing:.015em}.avatar-heading p{margin:5px 0 0;font-size:12px;color:var(--muted)}.avatar-heading .icon-button{width:34px;height:34px;font-size:17px}
-.avatar-stage{position:relative;overflow:hidden;isolation:isolate;min-height:240px;flex:1;border:1px solid #303952;border-radius:17px;background:radial-gradient(ellipse at 50% 46%,#293653 0,#151b29 41%,#10141d 77%)}
-.avatar-stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49.8%,#8fa3ff0c 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#8fa3ff0c 50%,transparent 50.2%);background-size:56px 56px;mask-image:radial-gradient(ellipse,#000,transparent 85%);z-index:-1}
-#avatarCanvasHost{position:absolute;inset:0;width:100%;height:100%}#avatarCanvasHost canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
-.avatar-stage.dragging{outline:2px solid var(--accent);outline-offset:-2px}.avatar-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;text-align:center;gap:14px}.avatar-empty .ghost{border:1px solid #465779;border-radius:24px;width:64px;height:64px;display:grid;place-items:center;background:#1d2740;color:#a9b8ff;font-size:33px}.avatar-empty b{font-size:15px}.avatar-empty p{margin:0;max-width:220px;color:var(--muted);font-size:12px;line-height:1.6}
-.avatar-live{position:absolute;top:12px;left:12px;display:flex;align-items:center;gap:6px;border:1px solid #687ca34a;background:#0c101bd9;border-radius:20px;padding:7px 9px;font-size:11px;color:#dce5ff;z-index:2;pointer-events:none}.avatar-live i{width:7px;height:7px;display:inline-block;border-radius:50%;background:#76839a}.avatar-live[data-mode="talking"] i{background:var(--green);box-shadow:0 0 9px #58dfa399;animation:pulse .7s infinite}.avatar-live[data-mode="ready"] i{background:#a2b3ff}.avatar-live[data-mode="loading"] i{background:#e9b85a;animation:pulse 1s infinite}
-.avatar-controls{display:flex;flex-direction:column;gap:12px}.avatar-file-row{display:flex;align-items:center;gap:8px}.avatar-file-row .primary{flex:1}.avatar-file-row button{font-size:13px}.avatar-filename{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.avatar-label{font-size:12px;font-weight:650;color:#c0c8d9;display:flex;align-items:center;justify-content:space-between;gap:7px}.avatar-label input{accent-color:#a1b0ff;width:16px;height:16px}
-.voice-select{width:100%;padding:10px 9px;border-radius:9px;font-size:12px;border:1px solid #38435b;background:#151a27;color:var(--text)}.voice-buttons{display:flex;gap:8px}.voice-buttons button{font-size:12px;flex:1;white-space:nowrap}.avatar-note{font-size:11px;color:var(--muted);line-height:1.6;min-height:15px;overflow-wrap:anywhere}.avatar-note.error{color:var(--red)}.avatar-note.ok{color:var(--green)}.avatar-panel.collapsed .avatar-stage,.avatar-panel.collapsed .avatar-controls{display:none}.avatar-panel.collapsed{overflow:hidden}.workspace.avatar-collapsed{grid-template-columns:minmax(0,1fr) 160px}.avatar-panel.collapsed .avatar-heading p{display:none}
-@media(max-width:1180px) and (min-width:761px){.app{grid-template-columns:215px minmax(0,1fr)}.sidebar{padding-left:12px;padding-right:12px}.workspace{grid-template-columns:minmax(0,1fr) 285px}.feed{padding-left:20px;padding-right:20px}.composer-area{padding-left:15px;padding-right:15px}.welcome{padding-left:20px;padding-right:20px}.prompts{grid-template-columns:1fr}.avatar-panel{padding:14px 12px}}
-@media(max-width:920px) and (min-width:761px){.app{grid-template-columns:180px minmax(0,1fr)}.workspace{grid-template-columns:minmax(0,1fr) 248px}.brand strong{font-size:14px}.brand-mark{width:35px;height:35px}.composer-hint{font-size:10px}.avatar-panel{padding:12px 9px}.welcome h1{font-size:27px}.welcome p{font-size:13px}}
-@media(max-width:760px){.workspace,.workspace.avatar-collapsed{display:flex;flex-direction:column}.conversation{flex:1;overflow:hidden}.avatar-panel{order:-1;flex:none;border-left:0;border-bottom:1px solid var(--line);padding:9px 12px;gap:8px;overflow:visible}.avatar-heading p{display:none}.avatar-heading h2{font-size:13px}.avatar-heading .icon-button{height:28px;width:30px}.avatar-stage{height:clamp(142px,22dvh,220px);min-height:0;flex:none;border-radius:12px}.avatar-empty{flex-direction:row;gap:11px}.avatar-empty p{font-size:11px;max-width:150px}.avatar-empty .ghost{height:45px;width:45px;border-radius:13px;font-size:25px}.avatar-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px 9px;align-items:center}.avatar-file-row{grid-column:1 / -1}.avatar-file-row button{padding:7px 10px;font-size:12px}.avatar-filename{display:none}.avatar-label{font-size:11px}.voice-select{padding:7px}.voice-buttons{grid-column:1/-1}.voice-buttons button{padding:6px}.avatar-note{grid-column:1/-1;min-height:0;max-height:2.8em;overflow:auto}.avatar-panel.collapsed{padding:8px 12px}.avatar-live{top:8px;left:8px}.avatar-panel.collapsed .avatar-heading{margin:0}}
-@media(max-width:760px) and (max-height:680px){.avatar-stage{height:125px}.avatar-note{max-height:1.5em}.voice-buttons button{padding:5px}.avatar-heading .icon-button{height:25px}}
+/* The avatar and conversation share one continuous canvas. */
+.workspace{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
+.conversation{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.avatar-panel{position:relative;order:-1;flex:none;width:100%;display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+.avatar-stage{position:relative;overflow:hidden;isolation:isolate;width:min(100%,820px);height:clamp(170px,43dvh,380px);background:transparent}
+#avatarCanvasHost{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#avatarCanvasHost canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.avatar-stage.dragging{background:#26314b55;outline:2px dashed var(--accent);outline-offset:-4px;border-radius:16px}
+.avatar-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;padding:16px}
+.avatar-empty .ghost{width:57px;height:57px;border-radius:19px;display:grid;place-items:center;background:#26314d;color:#b8c4ff;font-size:30px;box-shadow:0 10px 35px #6078bf25}
+.avatar-empty .primary{padding:9px 18px;font-size:13px}
+.avatar-empty p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.avatar-live{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;border:1px solid #687ca337;background:#101522b3;border-radius:20px;padding:7px 10px;font-size:11px;color:#dce5ff;z-index:2;pointer-events:none;white-space:nowrap}
+.avatar-live[data-mode="offline"]{display:none}.avatar-live i{width:7px;height:7px;display:inline-block;border-radius:50%;background:#76839a}
+.avatar-live[data-mode="talking"] i{background:var(--green);box-shadow:0 0 9px #58dfa399;animation:pulse .7s infinite}.avatar-live[data-mode="ready"] i{background:#a2b3ff}.avatar-live[data-mode="loading"] i{background:#e9b85a;animation:pulse 1s infinite}
+.avatar-stage-note{position:absolute;left:50%;bottom:43px;transform:translateX(-50%);max-width:90%;width:max-content;color:#ffe1ab;background:#141925e6;border-radius:9px;padding:7px 11px;z-index:3;font-size:12px;line-height:1.5;text-align:center}
+.avatar-stage-note:empty{display:none}.avatar-stage-note.error{color:var(--red);bottom:10px}
+.avatar-panel.collapsed{display:none}
+.role-button{font-size:13px;font-weight:650;padding:8px 12px;white-space:nowrap}
+.avatar-controls{display:flex;flex-direction:column;gap:14px}
+.avatar-file-row{display:flex;align-items:center;gap:8px}.avatar-file-row .primary{flex:1}.avatar-file-row button{font-size:13px}
+.avatar-filename{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar-label{font-size:13px;font-weight:650;color:#c0c8d9;display:flex;align-items:center;justify-content:space-between;gap:7px}.avatar-label input{accent-color:#a1b0ff;width:16px;height:16px}
+.voice-select{width:100%;padding:12px;border-radius:10px;font-size:13px;border:1px solid #38435b;background:#151a27;color:var(--text)}
+.voice-buttons{display:flex;gap:8px}.voice-buttons button{font-size:12px;flex:1;white-space:nowrap}
+.avatar-note{font-size:12px;color:var(--muted);line-height:1.6;min-height:15px;overflow-wrap:anywhere}.avatar-note.error{color:var(--red)}.avatar-note.ok{color:var(--green)}
+.avatar-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.avatar-toggle-row button{font-size:12px;padding:8px 10px}
+.workspace:not(.avatar-collapsed) .welcome{padding-top:8px;padding-bottom:18px;max-width:730px}
+.workspace:not(.avatar-collapsed) .welcome .emblem{display:none}
+.workspace:not(.avatar-collapsed) .welcome h1{font-size:clamp(24px,3vw,34px);margin:0 0 7px;text-align:center}
+.workspace:not(.avatar-collapsed) .welcome p{margin:0 0 14px;text-align:center}
+.workspace:not(.avatar-collapsed) .prompts{gap:8px}.workspace:not(.avatar-collapsed) .prompt{min-height:58px;padding:10px 13px;gap:4px}
+.workspace:not(.avatar-collapsed) .feed{padding-top:16px;padding-bottom:20px;gap:20px}
+@media(max-width:760px){.role-button{padding:7px 9px;font-size:12px}.avatar-stage{height:clamp(125px,27dvh,230px)}.avatar-empty{gap:7px}.avatar-empty .ghost{width:42px;height:42px;border-radius:13px;font-size:24px}.avatar-empty p{font-size:11px}.avatar-empty .primary{padding:7px 12px}.avatar-live{bottom:5px}.avatar-stage-note{bottom:35px;font-size:11px}.workspace:not(.avatar-collapsed) .welcome{padding:9px 20px 18px}.workspace:not(.avatar-collapsed) .welcome h1{font-size:25px}.workspace:not(.avatar-collapsed) .welcome p{font-size:12px}.workspace:not(.avatar-collapsed) .prompt{min-height:53px;padding:9px 11px}.workspace:not(.avatar-collapsed) .feed{padding-top:14px}}
+@media(max-width:400px){.status-text{display:none}.heading{max-width:30vw}.head-actions{gap:6px}}
+@media(max-height:700px) and (min-width:761px){.avatar-stage{height:clamp(125px,35dvh,270px)}.workspace:not(.avatar-collapsed) .prompt small{display:none}}
+@media(max-height:600px) and (max-width:760px){.avatar-stage{height:110px}.avatar-empty{flex-direction:row}.avatar-empty p{display:none}.workspace:not(.avatar-collapsed) .welcome p{display:none}}
 
 </style>
 <script type="importmap">
@@ -60,7 +80,7 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
   <main class="main">
     <header>
       <div class="header-left"><button class="icon-button menu-button" id="menu" aria-label="開啟對話記錄" aria-expanded="false">☰</button><div style="min-width:0"><div class="heading" id="chatTitle">新對話</div><div class="model" id="modelLabel">Gemini 3.1 Flash-Lite</div></div></div>
-      <div class="head-actions"><div id="status" class="status" data-state="offline" role="status"><span class="lamp" aria-hidden="true"></span><span class="status-text" id="statusText">未連線</span></div><button class="icon-button" id="settings" aria-label="API 設定" title="API 設定">⚙</button></div>
+      <div class="head-actions"><div id="status" class="status" data-state="offline" role="status"><span class="lamp" aria-hidden="true"></span><span class="status-text" id="statusText">未連線</span></div><button class="role-button" id="avatarSettings" type="button" aria-label="角色設定" title="角色與語音設定">角色</button><button class="icon-button" id="settings" aria-label="API 設定" title="API 設定">⚙</button></div>
     </header>
     <div class="workspace" id="workspace"><section class="conversation" aria-label="聊天區">
     <div class="viewport" id="viewport">
@@ -81,22 +101,14 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
       </form><p class="footnote">AI 可能會犯錯。訊息會送至 Google Gemini API，請避免提供敏感資訊。</p>
     </div></div>
     </section>
-<aside class="avatar-panel" id="avatarPanel" aria-label="VRM AI 助理">
-  <div class="avatar-heading"><div><h2>VRM 助理</h2><p>匯入你的虛擬角色</p></div><button class="icon-button" id="collapseAvatar" type="button" aria-label="收合 VRM 面板" aria-expanded="true" title="收合 VRM 面板">−</button></div>
+<section class="avatar-panel" id="avatarPanel" aria-label="中央 AI 助理">
   <div class="avatar-stage" id="avatarStage">
     <div id="avatarCanvasHost"></div>
     <div class="avatar-live" id="avatarLive" data-mode="offline" role="status"><i aria-hidden="true"></i><span id="avatarLiveText">未載入角色</span></div>
-    <div class="avatar-empty" id="avatarEmpty"><span class="ghost" aria-hidden="true">✧</span><div><b>讓 AI 擁有自己的角色</b><p>選擇或拖放 VRM 0.x / 1.0 檔案，以半身視角呈現。</p></div></div>
+    <div class="avatar-empty" id="avatarEmpty"><span class="ghost" aria-hidden="true">✧</span><button class="primary" id="importAvatarEmpty" type="button">匯入角色</button><p>選擇 VRoid 匯出的 .vrm 檔案，或拖放至此處。</p></div>
+    <div class="avatar-stage-note" id="avatarStageNote" role="status"></div>
   </div>
-  <div class="avatar-controls">
-    <div class="avatar-file-row"><input type="file" id="vrmFile" accept=".vrm,application/octet-stream" hidden><button class="primary" id="chooseVrm" type="button">匯入 VRM</button><button id="removeVrm" type="button" disabled>移除</button></div>
-    <div class="avatar-filename" id="avatarFilename">尚未選擇角色</div>
-    <label class="avatar-label" for="autoSpeak">自動朗讀 AI 回覆 <input id="autoSpeak" type="checkbox" checked></label>
-    <select id="avatarVoice" class="voice-select" aria-label="語音聲線"><option value="">自動選擇語音</option></select>
-    <div class="voice-buttons"><button type="button" id="voiceDemo">試聽語音</button><button type="button" id="replayVoice" disabled>重播回覆</button><button type="button" id="stopVoice" disabled>停止</button></div>
-    <div class="avatar-note" id="avatarNote" role="status">角色在本機載入，不會上傳到 GitHub。首次匯入需要網路載入 3D 函式庫。</div>
-  </div>
-</aside>
+</section>
 
     </div>
   </main>
@@ -110,6 +122,18 @@ dialog{border:1px solid #3c455e;background:#141923;color:var(--text);width:min(4
     <div id="dialogStatus" class="dialog-status" role="status"></div>
     <div class="dialog-actions"><button type="button" id="disconnect">中斷連線</button><button class="primary" id="testConnection" type="submit">測試並連線</button></div>
   </form>
+</dialog>
+<dialog id="avatarSettingsDialog" aria-labelledby="avatarSettingsTitle">
+  <div class="dialog-top"><h2 id="avatarSettingsTitle">角色與語音設定</h2><button class="icon-button" id="closeAvatarSettings" type="button" aria-label="關閉角色設定">×</button></div>
+  <div class="avatar-controls">
+    <div class="avatar-toggle-row"><span class="avatar-label">畫面角色</span><button id="collapseAvatar" type="button" aria-expanded="true" aria-label="隱藏角色">隱藏角色</button></div>
+    <div class="avatar-file-row"><input type="file" id="vrmFile" accept=".vrm,application/octet-stream" hidden><button class="primary" id="chooseVrm" type="button">匯入 VRM</button><button id="removeVrm" type="button" disabled>移除</button></div>
+    <div class="avatar-filename" id="avatarFilename">尚未選擇角色</div>
+    <label class="avatar-label" for="autoSpeak">自動朗讀 AI 回覆 <input id="autoSpeak" type="checkbox" checked></label>
+    <select id="avatarVoice" class="voice-select" aria-label="語音聲線"><option value="">自動選擇語音</option></select>
+    <div class="voice-buttons"><button type="button" id="voiceDemo">試聽語音</button><button type="button" id="replayVoice" disabled>重播回覆</button><button type="button" id="stopVoice" disabled>停止</button></div>
+    <div class="avatar-note" id="avatarNote" role="status">角色在本機載入，不會上傳到 GitHub。首次匯入需要網路載入 3D 函式庫。</div>
+  </div>
 </dialog>
 <script>
 'use strict';
@@ -254,7 +278,7 @@ let lib, renderer, scene, camera, observer, vrm=null, bones={}, frameInfo, loadi
 let lastReply='', speaking=false, voiceActive=false, speechVersion=0, utterance=null, speechTimer=0, boundaryAt=0, mouthShape='aa', gestureSeed=0, lastTime=0, blinkAt=0, mouthOpen=0;
 const speechAvailable=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance!=='undefined';
 const selectedVoice=()=>speechAvailable?window.speechSynthesis.getVoices().find(v=>v.voiceURI===el('avatarVoice').value):undefined;
-function note(text,type=''){el('avatarNote').textContent=text;el('avatarNote').className='avatar-note '+type}
+function note(text,type=''){el('avatarNote').textContent=text;el('avatarNote').className='avatar-note '+type;el('avatarStageNote').textContent=(type==='error'||loading)?text:'';el('avatarStageNote').className='avatar-stage-note '+type;}
 function stageState(){
  const mode=loading?'loading':!vrm?'offline':speaking?'talking':'ready';
  el('avatarLive').dataset.mode=mode;
@@ -329,9 +353,9 @@ window.addEventListener('pagehide',()=>cancelSpeech());
 el('collapseAvatar').onclick=()=>{
  const collapsed=el('avatarPanel').classList.toggle('collapsed');
  el('workspace').classList.toggle('avatar-collapsed',collapsed);
- el('collapseAvatar').textContent=collapsed?'+':'−';
+ el('collapseAvatar').textContent=collapsed?'顯示角色':'隱藏角色';
  el('collapseAvatar').setAttribute('aria-expanded',String(!collapsed));
- const label=collapsed?'展開 VRM 面板':'收合 VRM 面板';
+ const label=collapsed?'顯示角色':'隱藏角色';
  el('collapseAvatar').setAttribute('aria-label',label);el('collapseAvatar').title=label;
  if(!collapsed)requestAnimationFrame(resize);
 };
@@ -436,7 +460,7 @@ async function loadAvatar(file){
  if(!file||loading)return;
  if(!/\.vrm$/i.test(file.name)){note('請選擇 .vrm 格式的檔案。','error');return}
  if(file.size>100*1024*1024){note('檔案超過 100 MB，請先簡化模型後再匯入。','error');return}
- const request=++loadId;loading=true;stageState();el('chooseVrm').disabled=true;el('removeVrm').disabled=true;
+ const request=++loadId;loading=true;stageState();el('chooseVrm').disabled=true;el('importAvatarEmpty').disabled=true;el('removeVrm').disabled=true;
  note('正在讀取 VRM 模型與 3D 函式庫…');
  let loaded=null;
  try{
@@ -462,8 +486,11 @@ async function loadAvatar(file){
   if(loaded)lib?.VRMUtils.deepDispose(loaded.scene);
   note('VRM 載入失敗。請確認檔案完整、瀏覽器支援 WebGL，並可連線至 3D 函式庫。','error');
   if(!vrm)showEmpty();
- }finally{loading=false;el('chooseVrm').disabled=false;el('removeVrm').disabled=!vrm;stageState()}
+ }finally{loading=false;el('chooseVrm').disabled=false;el('importAvatarEmpty').disabled=false;el('removeVrm').disabled=!vrm;if(!el('avatarNote').classList.contains('error'))el('avatarStageNote').textContent='';stageState()}
 }
+el('avatarSettings').onclick=()=>el('avatarSettingsDialog').showModal();
+el('closeAvatarSettings').onclick=()=>el('avatarSettingsDialog').close();
+el('importAvatarEmpty').onclick=()=>el('vrmFile').click();
 el('chooseVrm').onclick=()=>el('vrmFile').click();
 el('vrmFile').onchange=()=>{const file=el('vrmFile').files?.[0];el('vrmFile').value='';if(file)loadAvatar(file)};
 el('removeVrm').onclick=()=>{if(loading)return;loadId++;cancelSpeech();discardModel();showEmpty();note('角色已移除。')};
